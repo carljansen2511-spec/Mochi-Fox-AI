@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ♡</title>
+    <link href="style.css" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <ul class="tabs">
+        <li data-tab-target="#home" class="active tab">Home</li>
+        <li data-tab-target="#about" class="tab">About</li>
+        <li data-tab-target="#memory" class="tab">Memories</li>
+        <li data-tab-target="#confession" class="tab">Confession</li>
+    </ul>
+
+    <div class="cover" id="cover">
+    <div class="cover-card">
+        <div class="cover-bow">🎀</div>
+
+        <p class="cover-label">♡ A LITTLE PLACE FOR YOU ♡</p>
+
+        <h1>Welcome, Princess!</h1>
+
+        <p class="cover-message">
+            I made something special<br>
+            just for you ♡
+        </p>
+
+        <div class="cover-cat">🐈</div>
+        <p class="cover-hint">PULL THE SWITCH TO BEGIN!</p>
+    </div>
+</div>
+
+<button id="coverToggle" class="cover-switch"
+        type="button" aria-controls="cover"
+        aria-expanded="false">
+    <span id="switchIcon">♡</span>
+    <span id="switchLabel">OPEN</span>
+</button>
+
+    <div class="tab-content">
+        <div id="home" data-tab-content class="active">
+            <h1>Home</h1>
+            <p>This is home</p>
+        </div>
+
+        <div id="about" data-tab-content>
+            <h1>About</h1>
+            <p>This is you</p>
+        </div>
+
+        <div id="memory" data-tab-content>
+            <h1>Memories</h1>
+            <p>This is what I remember</p>
+        </div>
+
+        <div id="confession" data-tab-content>
+            <h1>Confession</h1>
+            <p>This is my feeling</p>
+        </div>
+    </div>
+
+    <div class="pixel-hearts">
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+    </div>
+<!-- PIXEL FOX + AI CHAT -->
+<div class="fox-widget">
+    <button id="foxToggle" class="fox-button"
+            type="button" aria-label="Chat with the fox"
+            aria-expanded="false">
+
+        <svg class="pixel-fox" viewBox="0 0 64 64"
+             xmlns="http://www.w3.org/2000/svg"
+             shape-rendering="crispEdges"
+             aria-hidden="true">
+            <!-- Ears -->
+            <rect x="12" y="4" width="12" height="20" fill="#dc806f"/>
+            <rect x="40" y="4" width="12" height="20" fill="#dc806f"/>
+            <rect x="16" y="12" width="4" height="8" fill="#ffe6f0"/>
+            <rect x="44" y="12" width="4" height="8" fill="#ffe6f0"/>
+
+            <!-- Fluffy tail -->
+            <rect x="44" y="36" width="12" height="8" fill="#dc806f"/>
+            <rect x="48" y="28" width="8" height="12" fill="#dc806f"/>
+            <rect x="48" y="36" width="8" height="8" fill="#fff5fa"/>
+
+            <!-- Head -->
+            <rect x="12" y="20" width="40" height="28" fill="#dc806f"/>
+            <rect x="16" y="24" width="32" height="20" fill="#ffe1d8"/>
+
+            <!-- Eyes -->
+            <rect x="20" y="28" width="4" height="8" fill="#653c4b"/>
+            <rect x="40" y="28" width="4" height="8" fill="#653c4b"/>
+
+            <!-- Cheeks -->
+            <rect x="16" y="36" width="8" height="4" fill="#f49bbd"/>
+            <rect x="40" y="36" width="8" height="4" fill="#f49bbd"/>
+
+            <!-- Muzzle and nose -->
+            <rect x="24" y="36" width="16" height="8" fill="#fff5fa"/>
+            <rect x="28" y="36" width="8" height="4" fill="#653c4b"/>
+
+            <!-- Body -->
+            <rect x="20" y="48" width="24" height="8" fill="#dc806f"/>
+            <rect x="24" y="48" width="16" height="8" fill="#ffe1d8"/>
+            <rect x="20" y="56" width="8" height="4" fill="#dc806f"/>
+            <rect x="36" y="56" width="8" height="4" fill="#dc806f"/>
+        </svg>
+
+        <span class="fox-name">Mochi ♡</span>
+        <span class="fox-speech">psst... talk to me!</span>
+    </button>
+
+    <section id="foxChat" class="fox-chat"
+             aria-label="Chat with Mochi" hidden>
+        <div class="chat-header">
+            <div>
+                <strong>🦊 Mochi's corner</strong>
+                <p>your little AI companion ♡</p>
+            </div>
+            <button id="foxClose" class="chat-close"
+                    type="button" aria-label="Close chat">×</button>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"
+             aria-live="polite" aria-relevant="additions">
+            <div class="chat-bubble fox-reply">
+                Hiii! I'm Mochi 🦊💕 What's on your mind?
+            </div>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+            <input id="chatInput" type="text"
+                   placeholder="Say something... ♡"
+                   maxlength="1000" autocomplete="off"
+                   aria-label="Your message" required>
+            <button id="chatSend" type="submit"
+                    aria-label="Send message">➤</button>
+        </form>
+        <p class="chat-note">AI-generated replies · Be kind to yourself ♡</p>
+    </section>
+</div>
+
+</body>
+</html>
