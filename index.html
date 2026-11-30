@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>For You ♡</title>
+    <link href="style.css" rel="stylesheet">
+    <script type="module" src="/src/script.js"></script>
+    <link href="/style.css" rel="stylesheet">
+   
+</head>
+<body>
+
+
+    <div class="cover" id="cover">
+
+    <!-- FOUR MOCHI ACTION BUTTONS -->
+    <div class="cover-pet-actions">
+
+        <button class="pet-action" id="feedMochi" type="button">
+    <span class="action-logo">🍗</span>
+    <span>FEED</span>
+</button>
+
+<button class="pet-action" id="barkMochi" type="button">
+    <span class="action-logo">🐾</span>
+    <span>SOUND</span>
+</button>
+
+<button class="pet-action" id="musicMochi" type="button">
+    <span class="action-logo">🎵</span>
+    <span>MUSIC</span>
+</button>
+
+<button class="pet-action" id="petMochi" type="button">
+    <span class="action-logo">💗</span>
+    <span>PET</span>
+</button>
+
+    </div>
+
+    <!-- WELCOME CARD -->
+    <div class="cover-card">
+        <div class="cover-bow">🎀</div>
+
+        <p class="cover-label">♡ A LITTLE PLACE FOR YOU ♡</p>
+
+        <h1>Welcome, Princess!</h1>
+
+        <p class="cover-message">
+            I made something special<br>
+            just for you ♡
+        </p>
+
+        <div class="cover-cat">🐈</div>
+        <p class="cover-hint">PULL THE SWITCH TO BEGIN!</p>
+    </div>
+
+</div>
+
+<div class="heart-garland" aria-hidden="true">
+    <svg viewBox="0 0 1200 82" preserveAspectRatio="none">
+        <path class="garland-string"
+              d="M0 8 Q50 72 100 8 Q150 72 200 8 Q250 72 300 8 Q350 72 400 8 Q450 72 500 8 Q550 72 600 8 Q650 72 700 8 Q750 72 800 8 Q850 72 900 8 Q950 72 1000 8 Q1050 72 1100 8 Q1150 72 1200 8" />
+        <g class="garland-hearts">
+            <text x="50" y="48">♥</text>
+            <text x="150" y="48">♥</text>
+            <text x="250" y="48">♥</text>
+            <text x="350" y="48">♥</text>
+            <text x="450" y="48">♥</text>
+            <text x="550" y="48">♥</text>
+            <text x="650" y="48">♥</text>
+            <text x="750" y="48">♥</text>
+            <text x="850" y="48">♥</text>
+            <text x="950" y="48">♥</text>
+            <text x="1050" y="48">♥</text>
+            <text x="1150" y="48">♥</text>
+        </g>
+    </svg>
+</div>
+
+<nav class="tab-navigation" aria-label="Diary pages" data-time-of-day="day">
+    <div class="nav-photo-frame">
+        <span class="nav-frame-charm nav-frame-charm-left" aria-hidden="true">✦</span>
+        <span class="nav-frame-charm nav-frame-charm-right" aria-hidden="true">♡</span>
+        <div class="tab-lace" aria-hidden="true"></div>
+        <div class="tab-signboard" id="tabSignboard">
+            <span class="tab-bow tab-bow-start" aria-hidden="true">🎀</span>
+            <span class="tab-bow tab-bow-end" aria-hidden="true">🎀</span>
+            <span class="nav-sky-decor" id="navSkyDecor" aria-hidden="true">☁️</span>
+            <span class="nav-sticker nav-sticker-bow" aria-hidden="true">🎀</span>
+            <span class="nav-sticker nav-sticker-berry" aria-hidden="true">🍓</span>
+            <span class="nav-sticker nav-sticker-flower" aria-hidden="true">🌼</span>
+            <span class="nav-weather" id="navWeather" aria-hidden="true">✨</span>
+
+            <ul class="tabs" id="diaryTabs" role="tablist" aria-label="Scrapbook pages">
+                <li class="tab-item">
+                    <button id="tab-home" type="button" role="tab" aria-selected="true"
+                            aria-controls="home" data-tab-target="#home" class="active tab">
+                        <span class="tab-icon" aria-hidden="true">🏠</span>
+                        <span class="tab-label">Home</span>
+                        <span class="tab-stamp" aria-hidden="true">♡</span>
+                    </button>
+                    <button class="tab-collectible" type="button" data-heart-tab="home"
+                            aria-label="Collect the hidden Home heart" aria-pressed="false">♡</button>
+                </li>
+                <li class="tab-item">
+                    <button id="tab-about" type="button" role="tab" aria-selected="false"
+                            aria-controls="about" data-tab-target="#about" class="tab" tabindex="-1">
+                        <span class="tab-icon" aria-hidden="true">♡</span>
+                        <span class="tab-label">About</span>
+                        <span class="tab-stamp" aria-hidden="true">♡</span>
+                    </button>
+                    <button class="tab-collectible" type="button" data-heart-tab="about"
+                            aria-label="Collect the hidden About heart" aria-pressed="false">♡</button>
+                </li>
+                <li class="tab-item">
+                    <button id="tab-memory" type="button" role="tab" aria-selected="false"
+                            aria-controls="memory" data-tab-target="#memory" class="tab" tabindex="-1">
+                        <span class="tab-icon" aria-hidden="true">📸</span>
+                        <span class="tab-label">Memories</span>
+                        <span class="tab-stamp" aria-hidden="true">♡</span>
+                    </button>
+                    <button class="tab-collectible" type="button" data-heart-tab="memory"
+                            aria-label="Collect the hidden Memories heart" aria-pressed="false">♡</button>
+                </li>
+                <li class="tab-item">
+                    <button id="tab-confession" type="button" role="tab" aria-selected="false"
+                            aria-controls="confession" data-tab-target="#confession" class="tab" tabindex="-1">
+                        <span class="tab-icon" aria-hidden="true">💌</span>
+                        <span class="tab-label">Confession</span>
+                        <span class="tab-stamp" aria-hidden="true">♡</span>
+                    </button>
+                    <button class="tab-collectible" type="button" data-heart-tab="confession"
+                            aria-label="Collect the hidden Confession heart" aria-pressed="false">♡</button>
+                </li>
+            </ul>
+            <span class="tab-heart-indicator" id="tabHeartIndicator" aria-hidden="true">♥</span>
+            <span class="tab-ribbon-indicator" id="tabRibbonIndicator" aria-hidden="true"></span>
+
+            <div class="tab-garden" id="tabGarden" aria-label="Mochi's growing tab garden"
+                 aria-live="polite"></div>
+            <div class="tab-paw-trail" id="tabPawTrail" aria-hidden="true"></div>
+        </div>
+
+        <div class="nav-extras">
+            <div class="nav-love-meter" role="progressbar" aria-label="Pages explored"
+                 aria-valuemin="0" aria-valuemax="4" aria-valuenow="1">
+                <span class="love-meter-label">LOVE</span>
+                <span class="love-meter-track"><span id="loveMeterFill"></span></span>
+                <span class="love-meter-count" id="loveMeterCount">1/4</span>
+            </div>
+            <div class="heart-counter" aria-live="polite">
+                <span aria-hidden="true">♥</span>
+                <span id="heartCollection">0</span><span>/4</span>
+            </div>
+            <button class="nav-mailbox" id="mailboxToggle" type="button"
+                    aria-expanded="false" aria-controls="mailboxLetters">
+                <span class="mailbox-icon" aria-hidden="true">📮<span>💌</span></span>
+                <span>MAIL</span>
+            </button>
+            <button class="memory-charm" id="memoryCharm" type="button"
+                    aria-label="Visit the Memories page">📸</button>
+        </div>
+
+        <p class="nav-secret-message" id="tabSecretMessage" role="status" hidden></p>
+        <section class="mailbox-letters" id="mailboxLetters" aria-label="A little letter from Mochi" hidden>
+            <div class="mailbox-letter-header">
+                <strong>💌 A LITTLE NOTE</strong>
+                <button id="mailboxClose" type="button" aria-label="Close letter">×</button>
+            </div>
+            <p id="mailboxMessage">You make every page a little brighter ♡</p>
+            <span aria-hidden="true">with love, Mochi 🌷</span>
+        </section>
+    </div>
+</nav>
+
+
+<button id="coverToggle" class="cover-switch"
+        type="button" aria-controls="cover"
+        aria-expanded="false">
+    <span id="switchIcon">♡</span>
+    <span id="switchLabel">OPEN</span>
+</button>
+
+    <div class="tab-content">
+        <div id="home" data-tab-content class="active" role="tabpanel" aria-labelledby="tab-home">
+            <h1>Home</h1>
+            <p>This is home</p>
+        </div>
+
+        <div id="about" data-tab-content role="tabpanel" aria-labelledby="tab-about" hidden>
+            <h1>About</h1>
+            <p>This is you</p>
+        </div>
+
+        <div id="memory" data-tab-content role="tabpanel" aria-labelledby="tab-memory" hidden>
+            <h1>Memories</h1>
+            <p>This is what I remember</p>
+        </div>
+
+        <div id="confession" data-tab-content role="tabpanel" aria-labelledby="tab-confession" hidden>
+            <h1>Confession</h1>
+            <p>This is my feeling</p>
+        </div>
+    </div>
+
+    <div class="pixel-hearts">
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+        <span>♡</span>
+        <span>♥</span>
+    </div>
+    <!--MOCHI RANDOM SPEECH-->
+    <div id="mochiRandomBubble"
+    class="mochi-random-bubble"
+    aria-live="polite"
+    hidden>
+</div>
+<!-- PIXEL FOX + AI CHAT -->
+<div class="fox-widget">
+  <div class="mochi-action-props" aria-hidden="true">
+    
+<span id="mochiChicken" class="mochi-prop">
+    <svg class="pixel-chicken" viewBox="0 0 64 64"
+         xmlns="http://www.w3.org/2000/svg"
+         shape-rendering="crispEdges"
+         aria-label="Pixel-art fried chicken leg" role="img">    <!-- BONE OUTLINE -->
+    <rect x="43" y="43" width="8" height="8" fill="#9B583B"/>
+    <rect x="47" y="47" width="8" height="8" fill="#9B583B"/>
+    <rect x="51" y="51" width="7" height="7" fill="#9B583B"/>
+
+    <!-- BONE -->
+    <rect x="45" y="44" width="7" height="7" fill="#FFF0CC"/>
+    <rect x="49" y="48" width="7" height="7" fill="#FFF0CC"/>
+    <rect x="53" y="52" width="5" height="5" fill="#FFF0CC"/>
+    <rect x="43" y="42" width="5" height="5" fill="#FFF8E6"/>
+    <rect x="49" y="45" width="4" height="4" fill="#FFFFFF"/>
+    <rect x="53" y="50" width="4" height="4" fill="#E8CFA2"/>
+
+    <!-- CRISPY OUTER SILHOUETTE -->
+    <path d="M12 10H28V14H36V18H43V25H47V34H43V42H35V46H25V42H17V37H12V30H8V20H12Z"
+          fill="#9B4529"/>
+
+    <!-- GOLDEN FRIED COATING -->
+    <path d="M14 12H27V16H35V20H40V26H44V33H40V39H33V42H25V38H19V34H14V28H11V21H14Z"
+          fill="#E99035"/>
+
+    <!-- GOLDEN HIGHLIGHTS -->
+    <rect x="17" y="15" width="10" height="4" fill="#FFD36D"/>
+    <rect x="14" y="20" width="7" height="7" fill="#FFC85A"/>
+    <rect x="22" y="20" width="8" height="4" fill="#FFE08A"/>
+    <rect x="31" y="23" width="8" height="5" fill="#FFC85A"/>
+    <rect x="25" y="29" width="10" height="5" fill="#F8B84D"/>
+    <rect x="19" y="32" width="7" height="4" fill="#FFD36D"/>
+
+    <!-- CRUNCHY BROWN PIXELS -->
+    <rect x="11" y="20" width="4" height="6" fill="#C86A2E"/>
+    <rect x="17" y="27" width="5" height="4" fill="#B95628"/>
+    <rect x="28" y="17" width="5" height="4" fill="#C86A2E"/>
+    <rect x="37" y="29" width="5" height="5" fill="#C86A2E"/>
+    <rect x="31" y="37" width="5" height="4" fill="#B95628"/>
+    <rect x="22" y="37" width="5" height="3" fill="#E99035"/>
+
+    <!-- CRISPY CRUMB PIXELS -->
+    <rect x="9" y="16" width="4" height="4" fill="#FFD36D"/>
+    <rect x="25" y="12" width="4" height="4" fill="#FFE08A"/>
+    <rect x="36" y="20" width="4" height="4" fill="#FFE08A"/>
+    <rect x="43" y="25" width="3" height="4" fill="#FFC85A"/>
+    <rect x="15" y="35" width="4" height="3" fill="#FFD36D"/>
+    <rect x="36" y="35" width="4" height="3" fill="#FFD36D"/>
+    <rect x="27" y="24" width="3" height="3" fill="#FFF0A8"/>
+
+    <!-- LITTLE SHINE -->
+    <rect x="18" y="20" width="3" height="3" fill="#FFF0A8"/>
+    <rect x="30" y="27" width="3" height="3" fill="#FFF0A8"/>
+
+</svg>
+
+</span>
+
+    <span id="mochiPatHand" style="position: absolute;
+    top: -10px;
+    left: 40%;
+    font-size: 80px !important;
+    line-height: 1;
+    display: none;
+    transform: translateX(-50%);
+    transform-origin: center;
+    z-index: 99999;
+    pointer-events: none;
+">
+    👋
+</span>
+    <span id="mochiMusicNotes" class="mochi-prop">♫ ♪</span>
+    <span id="mochiHearts" class="mochi-prop">♥ ♥</span>
+</div>
+
+    <button id="foxToggle" class="fox-button"
+            type="button" aria-label="Chat with the fox"
+            aria-expanded="false">
+
+
+
+
+
+
+
+
+            
+
+       
+<svg class="pixel-fox" viewBox="0 0 128 128"
+     xmlns="http://www.w3.org/2000/svg"
+     shape-rendering="crispEdges"
+     role="img" aria-label="Mochi, a fluffy pink pixel fox">
+
+  <defs>
+    <style>
+      .fur-dark { fill: #B94E78; }
+      .fur-shadow { fill: #D65F91; }
+      .fur { fill: #F18CB8; }
+      .fur-light { fill: #FFADD0; }
+      .fur-shine { fill: #FFD0E3; }
+      .cream { fill: #FFF0F3; }
+      .cream-light { fill: #FFF9FA; }
+      .paw { fill: #643D50; }
+      .paw-light { fill: #916078; }
+      .pink-inner { fill: #FF6FA9; }
+      .eye { fill: #493043; }
+      .eye-light { fill: #FFFFFF; }
+      .blush { fill: #FF75A9; }
+    </style>
+  </defs>
+
+  <!-- GROUND SHADOW -->
+  <g class="mochi-shadow">
+    <rect x="20" y="115" width="89" height="4" fill="#D77EA5" opacity=".35"/>
+    <rect x="29" y="112" width="71" height="3" fill="#D77EA5" opacity=".3"/>
+    <rect x="39" y="109" width="49" height="3" fill="#D77EA5" opacity=".2"/>
+  </g>
+
+  <!-- FLUFFY TAIL: BEHIND EVERYTHING -->
+  <g class="mochi-tail">
+    <!-- Outer tail silhouette -->
+    <rect x="78" y="65" width="20" height="14" class="fur-dark"/>
+    <rect x="86" y="55" width="20" height="21" class="fur-dark"/>
+    <rect x="94" y="48" width="20" height="25" class="fur-shadow"/>
+    <rect x="101" y="52" width="17" height="25" class="fur"/>
+    <rect x="106" y="61" width="16" height="20" class="fur"/>
+    <rect x="101" y="75" width="20" height="17" class="fur-shadow"/>
+    <rect x="94" y="84" width="23" height="13" class="fur-dark"/>
+    <rect x="87" y="88" width="25" height="13" class="cream"/>
+    <rect x="91" y="94" width="20" height="8" class="cream-light"/>
+    <rect x="83" y="94" width="14" height="6" class="cream"/>
+
+    <!-- Fluffy fur tufts -->
+    <rect x="84" y="61" width="9" height="10" class="fur-shadow"/>
+    <rect x="89" y="54" width="10" height="9" class="fur"/>
+    <rect x="96" y="49" width="8" height="7" class="fur-light"/>
+    <rect x="104" y="57" width="8" height="7" class="fur-light"/>
+    <rect x="111" y="65" width="5" height="8" class="fur-light"/>
+    <rect x="108" y="78" width="8" height="6" class="fur"/>
+    <rect x="98" y="84" width="8" height="5" class="fur-shadow"/>
+
+    <!-- Tail tip texture -->
+    <rect x="88" y="87" width="9" height="5" class="cream-light"/>
+    <rect x="97" y="90" width="11" height="5" class="cream-light"/>
+    <rect x="92" y="96" width="11" height="4" fill="#FFE0EA"/>
+    <rect x="86" y="96" width="6" height="4" class="cream-light"/>
+  </g>
+
+
+  <!-- FLUFFY SITTING FOX BODY -->
+<g class="mochi-body">
+
+  <!-- Deep silhouette -->
+  <rect x="29" y="58" width="65" height="34" class="fur-dark"/>
+  <rect x="25" y="66" width="73" height="25" class="fur-shadow"/>
+  <rect x="32" y="87" width="62" height="7" class="fur-dark"/>
+
+  <!-- Main pink coat -->
+  <rect x="35" y="53" width="56" height="10" class="fur-shadow"/>
+  <rect x="32" y="60" width="63" height="26" class="fur"/>
+  <rect x="37" y="54" width="53" height="32" class="fur"/>
+  <rect x="41" y="51" width="43" height="7" class="fur-light"/>
+
+  <!-- Shoulder fluff -->
+  <rect x="35" y="57" width="8" height="7" class="fur-light"/>
+  <rect x="42" y="54" width="9" height="5" class="fur-shine"/>
+  <rect x="52" y="56" width="10" height="4" class="fur-light"/>
+  <rect x="65" y="55" width="8" height="4" class="fur-shine"/>
+  <rect x="79" y="57" width="8" height="6" class="fur-shadow"/>
+
+  <!-- Back fur shading -->
+  <rect x="37" y="65" width="6" height="12" class="fur-light"/>
+  <rect x="44" y="63" width="11" height="4" class="fur-light"/>
+  <rect x="57" y="62" width="7" height="3" class="fur-shine"/>
+  <rect x="78" y="65" width="9" height="12" class="fur-shadow"/>
+  <rect x="83" y="73" width="6" height="9" class="fur-dark"/>
+
+  <!-- Cream chest silhouette -->
+  <rect x="44" y="63" width="34" height="25" class="cream"/>
+  <rect x="40" y="68" width="42" height="18" class="cream"/>
+  <rect x="45" y="61" width="31" height="27" class="cream-light"/>
+  <rect x="49" y="69" width="24" height="18" class="cream-light"/>
+
+  <!-- Chest fur tufts -->
+  <rect x="43" y="66" width="6" height="7" class="cream"/>
+  <rect x="49" y="63" width="7" height="5" fill="#FFFFFF"/>
+  <rect x="57" y="66" width="8" height="4" class="cream-light"/>
+  <rect x="69" y="64" width="6" height="6" class="cream"/>
+  <rect x="44" y="76" width="5" height="6" fill="#FFE0EA"/>
+  <rect x="50" y="82" width="7" height="5" class="cream"/>
+  <rect x="60" y="84" width="6" height="4" fill="#FFE0EA"/>
+  <rect x="69" y="80" width="6" height="6" class="cream"/>
+
+  <!-- Tiny coat highlights -->
+  <rect x="39" y="72" width="3" height="5" class="fur-shine"/>
+  <rect x="46" y="59" width="5" height="2" class="fur-shine"/>
+  <rect x="73" y="59" width="5" height="3" class="fur-light"/>
+
+</g>
+
+<g>
+    <!-- Main coat -->
+    <rect x="33" y="53" width="59" height="38" class="fur"/>
+    <rect x="37" y="49" width="51" height="40" class="fur"/>
+    <rect x="33" y="62" width="60" height="25" class="fur"/>
+
+    <!-- Shoulder and back highlights -->
+    <rect x="38" y="54" width="11" height="4" class="fur-light"/>
+    <rect x="46" y="51" width="10" height="4" class="fur-light"/>
+    <rect x="57" y="54" width="7" height="3" class="fur-shine"/>
+    <rect x="76" y="55" width="9" height="5" class="fur-shadow"/>
+    <rect x="82" y="61" width="7" height="8" class="fur-shadow"/>
+    <rect x="35" y="67" width="5" height="8" class="fur-light"/>
+
+    <!-- Chest fluff -->
+    <rect x="42" y="64" width="39" height="27" class="cream"/>
+    <rect x="46" y="60" width="31" height="29" class="cream-light"/>
+    <rect x="49" y="69" width="25" height="19" class="cream-light"/>
+    <rect x="42" y="68" width="7" height="8" class="cream"/>
+    <rect x="75" y="68" width="7" height="8" class="cream"/>
+    <rect x="46" y="79" width="7" height="7" class="cream"/>
+    <rect x="55" y="84" width="6" height="5" fill="#FFE0EA"/>
+    <rect x="66" y="84" width="6" height="5" fill="#FFE0EA"/>
+    <rect x="59" y="73" width="5" height="8" fill="#FFFDFD"/>
+  </g>
+
+<!-- BACK LEFT LEG -->
+<g class="mochi-leg mochi-leg-back-left">
+  <!-- Shadow and outer fur -->
+  <rect x="29" y="79" width="17" height="18" class="fur-dark"/>
+  <rect x="32" y="81" width="13" height="15" class="fur-shadow"/>
+  <rect x="29" y="89" width="17" height="9" class="fur"/>
+  <!-- Paw -->
+  <rect x="27" y="94" width="20" height="8" class="paw"/>
+  <rect x="30" y="94" width="14" height="5" class="paw-light"/>
+  <rect x="31" y="97" width="4" height="3" class="paw"/>
+  <rect x="38" y="97" width="4" height="3" class="paw"/>
+</g>
+
+<!-- BACK RIGHT LEG -->
+<g class="mochi-leg mochi-leg-back-right">
+  <rect x="78" y="78" width="16" height="19" class="fur-dark"/>
+  <rect x="81" y="81" width="12" height="15" class="fur-shadow"/>
+  <rect x="80" y="89" width="13" height="8" class="fur"/>
+  <!-- Paw -->
+  <rect x="78" y="94" width="19" height="8" class="paw"/>
+  <rect x="81" y="94" width="13" height="5" class="paw-light"/>
+  <rect x="82" y="97" width="4" height="3" class="paw"/>
+  <rect x="89" y="97" width="4" height="3" class="paw"/>
+</g>
+
+<!-- FRONT LEFT LEG -->
+<g class="mochi-leg mochi-leg-front-left">
+  <rect x="40" y="78" width="13" height="17" class="fur-dark"/>
+  <rect x="42" y="79" width="10" height="15" class="fur"/>
+  <rect x="43" y="82" width="6" height="9" class="fur-light"/>
+  <!-- Paw -->
+  <rect x="38" y="92" width="18" height="9" class="paw"/>
+  <rect x="41" y="92" width="12" height="5" class="paw-light"/>
+  <rect x="42" y="97" width="4" height="3" class="paw"/>
+  <rect x="49" y="97" width="4" height="3" class="paw"/>
+</g>
+
+<!-- FRONT RIGHT LEG -->
+<g class="mochi-leg mochi-leg-front-right">
+  <rect x="69" y="78" width="13" height="17" class="fur-dark"/>
+  <rect x="71" y="79" width="10" height="15" class="fur"/>
+  <rect x="73" y="82" width="5" height="9" class="fur-light"/>
+  <!-- Paw -->
+  <rect x="67" y="92" width="18" height="9" class="paw"/>
+  <rect x="70" y="92" width="12" height="5" class="paw-light"/>
+  <rect x="71" y="97" width="4" height="3" class="paw"/>
+  <rect x="78" y="97" width="4" height="3" class="paw"/>
+</g>
+
+ 
+ <!-- LEFT TALL POINTED EAR -->
+<g class="mochi-ear mochi-ear-left">
+  <rect x="22" y="8" width="24" height="33" class="fur-dark"/>
+  <rect x="26" y="2" width="17" height="36" class="fur-shadow"/>
+  <rect x="30" y="5" width="11" height="28" class="fur-light"/>
+  <rect x="32" y="10" width="7" height="21" class="pink-inner"/>
+  <rect x="34" y="14" width="4" height="14" fill="#FF9CC3"/>
+  <rect x="27" y="30" width="16" height="7" class="fur"/>
+  <rect x="30" y="5" width="5" height="5" class="fur-shine"/>
+</g>
+
+<!-- RIGHT TALL POINTED EAR -->
+<g class="mochi-ear mochi-ear-right">
+  <rect x="82" y="8" width="24" height="33" class="fur-dark"/>
+  <rect x="86" y="2" width="17" height="36" class="fur-shadow"/>
+  <rect x="89" y="5" width="11" height="28" class="fur-light"/>
+  <rect x="91" y="10" width="7" height="21" class="pink-inner"/>
+  <rect x="92" y="14" width="4" height="14" fill="#FF9CC3"/>
+  <rect x="86" y="30" width="16" height="7" class="fur"/>
+  <rect x="94" y="5" width="5" height="5" class="fur-shine"/>
+</g>
+<!-- FLUFFY PIXEL FOX HEAD -->
+<g class="mochi-head">
+
+  <!-- Outer head silhouette -->
+  <rect x="28" y="23" width="72" height="39" class="fur-dark"/>
+  <rect x="24" y="30" width="80" height="27" class="fur-dark"/>
+  <rect x="29" y="25" width="70" height="34" class="fur-shadow"/>
+  <rect x="33" y="22" width="62" height="38" class="fur"/>
+  <rect x="29" y="32" width="70" height="25" class="fur"/>
+  <rect x="34" y="27" width="60" height="31" class="fur-light"/>
+
+  <!-- Pixel cheek fluff -->
+  <rect x="23" y="39" width="10" height="11" class="fur-dark"/>
+  <rect x="26" y="43" width="10" height="10" class="fur"/>
+  <rect x="30" y="49" width="9" height="7" class="fur-light"/>
+
+  <rect x="95" y="39" width="10" height="11" class="fur-dark"/>
+  <rect x="92" y="43" width="10" height="10" class="fur"/>
+  <rect x="89" y="49" width="9" height="7" class="fur-light"/>
+
+  <!-- Forehead highlights -->
+  <rect x="39" y="28" width="8" height="4" class="fur-shine"/>
+  <rect x="49" y="25" width="10" height="3" class="fur-shine"/>
+  <rect x="63" y="27" width="7" height="3" class="fur-light"/>
+
+ <!-- Left eye -->
+<g class="mochi-eye mochi-eye-left">
+  <rect x="39" y="39" width="12" height="13" class="eye"/>
+  <rect x="42" y="37" width="7" height="3" class="eye"/>
+  <rect x="42" y="41" width="5" height="5" class="eye-light"/>
+  <rect x="47" y="46" width="2" height="3" fill="#B97A9B"/>
+</g>
+
+<!-- Right eye -->
+<g class="mochi-eye mochi-eye-right">
+  <rect x="77" y="39" width="12" height="13" class="eye"/>
+  <rect x="79" y="37" width="7" height="3" class="eye"/>
+  <rect x="80" y="41" width="5" height="5" class="eye-light"/>
+  <rect x="78" y="46" width="2" height="3" fill="#B97A9B"/>
+</g>
+<g>
+  <!-- Blush -->
+  <rect x="32" y="49" width="7" height="4" class="blush"/>
+  <rect x="35" y="47" width="4" height="2" class="blush"/>
+  <rect x="89" y="49" width="7" height="4" class="blush"/>
+  <rect x="89" y="47" width="4" height="2" class="blush"/>
+
+  <!-- Cream fox muzzle -->
+  <rect x="43" y="49" width="17" height="10" class="cream"/>
+  <rect x="59" y="49" width="17" height="10" class="cream"/>
+  <rect x="48" y="46" width="25" height="11" class="cream-light"/>
+  <rect x="53" y="54" width="15" height="6" class="cream"/>
+
+  <!-- Tiny nose -->
+  <rect x="59" y="50" width="7" height="4" class="fur-dark"/>
+  <rect x="61" y="51" width="3" height="2" fill="#643D50"/>
+
+  <!-- Small smile -->
+  <rect x="62" y="55" width="2" height="4" class="eye"/>
+  <rect x="58" y="58" width="4" height="2" class="eye"/>
+  <rect x="64" y="58" width="4" height="2" class="eye"/>
+
+  <!-- Lower cheek fluff -->
+  <rect x="39" y="57" width="8" height="4" class="fur-light"/>
+  <rect x="47" y="59" width="7" height="3" class="cream"/>
+  <rect x="75" y="57" width="8" height="4" class="fur-light"/>
+  <rect x="68" y="59" width="7" height="3" class="cream"/>
+
+</g>
+
+
+  <g>
+    <!-- Pink coat -->
+    <rect x="39" y="27" width="50" height="5" class="fur-light"/>
+    <rect x="33" y="32" width="62" height="6" class="fur-light"/>
+    <rect x="30" y="38" width="68" height="12" class="fur-light"/>
+    <rect x="33" y="50" width="62" height="6" class="fur"/>
+    <rect x="39" y="56" width="50" height="4" class="fur"/>
+
+    <!-- Forehead highlights -->
+    <rect x="39" y="29" width="12" height="3" class="fur-shine"/>
+    <rect x="51" y="27" width="9" height="3" class="fur-shine"/>
+    <rect x="35" y="34" width="7" height="3" class="cream"/>
+    <rect x="43" y="33" width="11" height="2" class="fur-shine"/>
+    <rect x="63" y="33" width="9" height="2" class="fur-shine"/>
+
+    <!-- Fluffy cheek tufts -->
+    <rect x="25" y="42" width="7" height="8" class="fur-shadow"/>
+    <rect x="22" y="47" width="9" height="7" class="fur"/>
+    <rect x="29" y="51" width="9" height="7" class="fur-light"/>
+    <rect x="35" y="55" width="12" height="6" class="cream"/>
+
+    <rect x="96" y="42" width="7" height="8" class="fur-shadow"/>
+    <rect x="97" y="47" width="9" height="7" class="fur"/>
+    <rect x="90" y="51" width="9" height="7" class="fur-light"/>
+    <rect x="81" y="55" width="12" height="6" class="cream"/>
+
+    <!-- Side shadows -->
+    <rect x="30" y="39" width="4" height="9" class="fur-shadow"/>
+    <rect x="94" y="39" width="4" height="9" class="fur-shadow"/>
+    <rect x="34" y="45" width="4" height="5" class="fur"/>
+    <rect x="90" y="45" width="4" height="5" class="fur"/>
+
+    <!-- Eyes -->
+    <g class="mochi-eye mochi-eye-left">
+      <rect x="40" y="39" width="14" height="14" class="eye"/>
+      <rect x="42" y="41" width="10" height="10" fill="#754263"/>
+      <rect x="43" y="44" width="8" height="6" fill="#D65F91"/>
+      <rect x="44" y="47" width="6" height="3" fill="#FF8FBD"/>
+      <rect x="42" y="40" width="4" height="4" class="eye-light"/>
+      <rect x="46" y="42" width="2" height="2" fill="#FFF0F6"/>
+      <rect x="49" y="47" width="2" height="2" class="eye-light"/>
+    </g>
+
+    <g class="mochi-eye mochi-eye-right">
+      <rect x="76" y="39" width="14" height="14" class="eye"/>
+      <rect x="78" y="41" width="10" height="10" fill="#754263"/>
+      <rect x="79" y="44" width="8" height="6" fill="#D65F91"/>
+      <rect x="80" y="47" width="6" height="3" fill="#FF8FBD"/>
+      <rect x="78" y="40" width="4" height="4" class="eye-light"/>
+      <rect x="82" y="42" width="2" height="2" fill="#FFF0F6"/>
+      <rect x="85" y="47" width="2" height="2" class="eye-light"/>
+    </g>
+<g>
+    <!-- Gentle eyelashes -->
+    <rect x="37" y="36" width="3" height="2" class="eye"/>
+    <rect x="51" y="36" width="3" height="2" class="eye"/>
+    <rect x="76" y="36" width="3" height="2" class="eye"/>
+    <rect x="87" y="36" width="3" height="2" class="eye"/>
+
+    <!-- Soft rosy cheeks -->
+    <rect x="34" y="54" width="7" height="3" class="blush"/>
+    <rect x="37" y="57" width="5" height="2" fill="#FF9CC3"/>
+    <rect x="87" y="54" width="7" height="3" class="blush"/>
+    <rect x="86" y="57" width="5" height="2" fill="#FF9CC3"/>
+
+    <!-- Tiny freckles -->
+    <rect x="35" y="56" width="2" height="2" fill="#FF6FAD"/>
+    <rect x="41" y="57" width="2" height="2" fill="#FF6FAD"/>
+    <rect x="89" y="57" width="2" height="2" fill="#FF6FAD"/>
+    <rect x="94" y="55" width="2" height="2" fill="#FF6FAD"/>
+
+    <!-- Cream fox muzzle -->
+    <rect x="52" y="52" width="24" height="5" class="cream"/>
+    <rect x="56" y="56" width="16" height="5" class="cream-light"/>
+    <rect x="60" y="60" width="8" height="3" class="cream-light"/>
+
+    <!-- Tiny dark pink nose -->
+    <rect x="60" y="53" width="8" height="4" fill="#493043"/>
+    <rect x="62" y="54" width="3" height="1" fill="#957184"/>
+    <rect x="66" y="55" width="2" height="1" fill="#754263"/>
+
+    <!-- Small friendly smile -->
+    <rect x="61" y="58" width="2" height="3" fill="#493043"/>
+    <rect x="59" y="60" width="3" height="2" fill="#493043"/>
+    <rect x="63" y="61" width="4" height="2" fill="#493043"/>
+    <rect x="67" y="60" width="3" height="2" fill="#493043"/>
+    <rect x="66" y="58" width="2" height="3" fill="#493043"/>
+    <rect x="63" y="63" width="4" height="1" fill="#FF8FB8"/>
+  </g>
+
+  <!-- DETAILED PIXEL RIBBON BOW -->
+<g class="mochi-bow">
+
+  <!-- LEFT RIBBON OUTLINE -->
+  <rect x="38" y="13" width="10" height="4" fill="#B83F76"/>
+  <rect x="34" y="17" width="9" height="10" fill="#B83F76"/>
+  <rect x="39" y="27" width="10" height="5" fill="#B83F76"/>
+  <rect x="47" y="29" width="10" height="4" fill="#B83F76"/>
+
+  <!-- LEFT RIBBON BODY -->
+  <rect x="41" y="15" width="13" height="4" fill="#FF70AC"/>
+  <rect x="38" y="19" width="17" height="7" fill="#FF70AC"/>
+  <rect x="42" y="26" width="13" height="4" fill="#FF70AC"/>
+  <rect x="48" y="29" width="9" height="3" fill="#FF70AC"/>
+
+  <!-- LEFT FOLD AND SHADING -->
+  <rect x="38" y="19" width="4" height="7" fill="#E64F91"/>
+  <rect x="42" y="23" width="5" height="5" fill="#F65D9E"/>
+  <rect x="46" y="17" width="8" height="3" fill="#FFB6D5"/>
+  <rect x="43" y="18" width="3" height="4" fill="#FFD0E3"/>
+  <rect x="46" y="21" width="6" height="3" fill="#FF9BC5"/>
+  <rect x="49" y="26" width="5" height="3" fill="#D94785"/>
+
+  <!-- RIGHT RIBBON OUTLINE -->
+  <rect x="80" y="13" width="10" height="4" fill="#B83F76"/>
+  <rect x="85" y="17" width="9" height="10" fill="#B83F76"/>
+  <rect x="79" y="27" width="10" height="5" fill="#B83F76"/>
+  <rect x="72" y="29" width="10" height="4" fill="#B83F76"/>
+
+  <!-- RIGHT RIBBON BODY -->
+  <rect x="74" y="15" width="13" height="4" fill="#FF70AC"/>
+  <rect x="73" y="19" width="17" height="7" fill="#FF70AC"/>
+  <rect x="73" y="26" width="13" height="4" fill="#FF70AC"/>
+  <rect x="71" y="29" width="9" height="3" fill="#FF70AC"/>
+
+  <!-- RIGHT FOLD AND SHADING -->
+  <rect x="86" y="19" width="4" height="7" fill="#E64F91"/>
+  <rect x="81" y="23" width="5" height="5" fill="#F65D9E"/>
+  <rect x="74" y="17" width="8" height="3" fill="#FFB6D5"/>
+  <rect x="79" y="18" width="3" height="4" fill="#FFD0E3"/>
+  <rect x="74" y="21" width="6" height="3" fill="#FF9BC5"/>
+  <rect x="73" y="26" width="5" height="3" fill="#D94785"/>
+
+  <!-- CENTER KNOT OUTLINE -->
+  <rect x="53" y="15" width="22" height="17" fill="#C9427E"/>
+  <rect x="57" y="12" width="14" height="22" fill="#E94F91"/>
+
+  <!-- CENTER KNOT -->
+  <rect x="58" y="14" width="12" height="17" fill="#FF8FBD"/>
+  <rect x="60" y="15" width="8" height="14" fill="#FFB6D5"/>
+  <rect x="60" y="21" width="8" height="5" fill="#FF70AC"/>
+
+  <!-- KNOT SHINE -->
+  <rect x="60" y="15" width="4" height="3" fill="#FFF0F6"/>
+  <rect x="64" y="18" width="3" height="3" fill="#FFD0E3"/>
+  <rect x="64" y="26" width="4" height="3" fill="#F65D9E"/>
+
+  <!-- TINY PIXEL STITCHES -->
+  <rect x="42" y="30" width="3" height="1" fill="#FFD0E3"/>
+  <rect x="49" y="30" width="3" height="1" fill="#FFD0E3"/>
+  <rect x="78" y="30" width="3" height="1" fill="#FFD0E3"/>
+  <rect x="83" y="30" width="3" height="1" fill="#FFD0E3"/>
+
+  <!-- CUTE RIBBON SPARKLES -->
+  <rect x="35" y="14" width="2" height="5" fill="#FFF0F6"/>
+  <rect x="33" y="16" width="6" height="2" fill="#FFF0F6"/>
+  <rect x="89" y="12" width="2" height="5" fill="#FFF0F6"/>
+  <rect x="87" y="14" width="6" height="2" fill="#FFF0F6"/>
+</g>
+<!-- PIXEL SPARKLES AND FUR ACCENTS -->
+<g class="mochi-sparkles">
+
+  <!-- Large upper-left sparkle -->
+  <rect x="12" y="31" width="3" height="11" class="fur-shine"/>
+  <rect x="8" y="35" width="11" height="3" class="fur-shine"/>
+  <rect x="10" y="33" width="7" height="7" class="fur-shine"/>
+
+  <!-- Tiny left sparkle -->
+  <rect x="15" y="57" width="3" height="7" class="fur-light"/>
+  <rect x="13" y="59" width="7" height="3" class="fur-light"/>
+
+  <!-- Upper-right sparkle -->
+  <rect x="111" y="28" width="3" height="9" class="fur-shine"/>
+  <rect x="108" y="31" width="9" height="3" class="fur-shine"/>
+  <rect x="110" y="30" width="5" height="5" class="fur-shine"/>
+
+  <!-- Small right sparkle -->
+  <rect x="112" y="43" width="3" height="6" class="fur-light"/>
+  <rect x="110" y="45" width="7" height="3" class="fur-light"/>
+
+  <!-- Tiny floating pixels -->
+  <rect x="18" y="72" width="3" height="3" class="fur-shine"/>
+  <rect x="108" y="91" width="3" height="3" class="fur-light"/>
+  <rect x="19" y="48" width="2" height="2" class="fur-light"/>
+  <rect x="105" y="37" width="2" height="2" class="fur-shine"/>
+
+</g> 
+</svg>
+
+
+
+        <span class="fox-name">Mochi ♡</span>
+        <span class="fox-speech">psst... talk to me!</span>
+    </button>
+
+    <section id="foxChat" class="fox-chat"
+             aria-label="Chat with Mochi" hidden>
+        <div class="chat-header">
+            <div>
+                <strong>🦊 Mochi's corner</strong>
+                <p>your little AI companion ♡</p>
+            </div>
+            <button id="foxClose" class="chat-close"
+                    type="button" aria-label="Close chat">×</button>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"
+             aria-live="polite" aria-relevant="additions">
+            <div class="chat-bubble fox-reply">
+                Hiii! I'm Mochi 🦊💕 What's on your mind?
+            </div>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+            <input id="chatInput" type="text"
+                   placeholder="Say something... ♡"
+                   maxlength="1000" autocomplete="off"
+                   aria-label="Your message" required>
+            <button id="chatSend" type="submit"
+                    aria-label="Send message">➤</button>
+        </form>
+        <p class="chat-note">AI-generated replies · Be kind to yourself ♡</p>
+    </section>
+</div>
+
+<!--Embed-->
+<audio id="eatSound" preload="auto">
+  <source
+    src="data:audio/mpeg;base64,SUQzBAAAAAABClRYWFgAAAASAAADbWFqb3JfYnJhbmQAaXNvbQBUWFhYAAAAEwAAA21pbm9yX3ZlcnNpb24ANTEyAFRYWFgAAAAkAAADY29tcGF0aWJsZV9icmFuZHMAaXNvbWlzbzJhdmMxbXA0MQBUU1NFAAAADwAAA0xhdmY1Ny44My4xMDAAAAAAAAAAAAAAAP/7UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEluZm8AAAAPAAAAIQAANrAACwsLExMTGhoaIiIiKioqMTExOTk5QEBASEhIUFBQV1dXX19fZ2dnbm5udnZ2fn5+hYWFjY2NlZWVnJycpKSkq6urs7Ozu7u7wsLCysrK0tLS2dnZ4eHh6enp8PDw+Pj4////AAAAAExhdmM1Ny4xMAAAAAAAAAAAAAAAACQGQAAAAAAAADaw4yyqaAAAAAAAAAAAAAAAAAAAAAD/+5BkAA/wAABpAAAACAAADSAAAAEAAAGkAAAAIAAANIAAAASBbu7voBgb8TiC7wQKCiZYoKJLi5738u5Z9kA3D8+yBQPDJBoHhlcJTigoZTi4uegNwbi78IiO96IlSQKCiJu7pW7i59wLi7u/6C59oKCgoYWDQGhkvfuKGVJYuLjxQBcF58EChif8IiUWDQGgpTi4ufAuLu7u+guLvcIlSiIiImWHgpUcf/xw8PfiFu8c0CJu53f/aPaGHk02IEHACB4DJsCBEgBA8HJ0QIYQQ93e/20IZZMmxNZgAQcHC2AaZgACJBwugGmUQIYent3/ERloYeTTYgQcggeTTogQwyHu+0R+0Z7v3rRHe7z3etEOQw8mmxAhJBA8mnphDIjO93rXphBAsHC2AaZgACHAYXQDTMAARJMLTjqDRQShyE0tiA7dhGI7zvCcCgamdWN5yjndZcVHBSBsCNHS5uTQ5MqA2nyfiGi3heYVytVr6CwUfMotSAuyn/Bqwt0KdbPOLO3PXMeiOiVkx/40HcryMyR0MjIfIh6ElsYjFL+fHiv/+5JEvovwAABpAAAACAAADSAAAAERMZLatDQACjS2EEKGYAGTNM5xoTCr0Lzdgb1DPcvi7TxhMJcxNS3mMnWqsWCvLpzm1Cu8vEhwFqrPB2RhxDUCiK0/DbNwJQBLl2a8srdJDkhYY54jeuWyGqDkerNtObWq4S5WlU6VJcU8Yh3oTzmNVFGXGIIxsWXs7Z////////////CUCfk////////////SJQoSaV1/ctqdlw/sJcoRw848HJDVJ2F5PJlB9dZdhmmuoaV2bImrj74OWgbmZSHtu1SLpp45WbEghLYn7m8se1Cc4bnKklj6Zkna49R+3InGUgsy04smUIYI7DXJiMNbKih+uF5ecrv2m5weiwZlpUQp80HaNirzromHQ+2SjEOmM3g5b2qFh10Dg9QhkopBJSIAoIIGA+1ttD///////+Zef////////yUi7MxCw2D4enYWq1WKwSlNcwCAyw4w8tRYwY1HAHHDYkwwCXGWMDQ6ozblwoAWL0IHZgLnGoREoiLIAoBfI6eaQxcF9nelqSbO3wdRe5WKmoin//uSZPIAB2GEOwY94ACncIewxKwAHIF7Z7mskBEqj+g3HvACKpVQzDTJLF2nvgiGrouIPHITcp+MTleWPxNz79zAGLQCiwaARK5CiKU93/+WQ5Nz8P3LCY6YKOapE+kfGV9/8f1qWXbcvuWKS7beVx4w8zuSuBXflH95z8v/GX3LFJdt0+rFJi9zuTcJd+pB7+XYOf////////zz1zD+/rn/3fzTQ2GUrQGt0zftYnXkcOjdd9Jm1AEBgQCAYDAUCEBAAAD5XArj4Pzdw6FUW217ox+WN8oGtUFshCxc++ZCPuW2mcn2Tj03uJl+/3O86of41fO///vcjg9+9EIGU/6XVcAAAAADC8gKBLxMFSFIhQNMypwINLFRwMuDR4LLiDoMAg9iSQgMBwBiDJhp4B5AWIBAYCCBZYFvgGY4UOAw8A0gCViFw4sLfRQQyZIBckMVlMVwNvEzFLC+KAxwXSEGiC4oEGzgX7DzBIoW6ACoGgASWFuAFCCuiChLFgrpbo3dN0G0m67qe163rdlamWgt0K3t+m/Qb0+3///9NygiRf/7kmRPhgVWWNNfbmAALWCKneeMAJY9Y1GNYRTIkoHq9JCYCtBApFooypHdC2rppoIAAAYADzoDSI1jWLpbIDBQRAXWCp0a49FgTEwjHAAQE0SgIHGch+z/8H3lNMBCDodZ1AIzDS9pxAJOkZVhTKk4SnQlocQI6o4cQmiJaAj9sCigERaYpAyrA4xIIXCBia6MYgUqEyNEaF2NJAolPUkhROSEeRiKvk54GTCY7HV2CRjEJGAZmdMKdP4aolqi6ilI0CHKCphBTqrfP/9U1e2hRspfeHkjBoii4jBOwuKi0Fmj4Jupb//XlpmFiJV2G1zH/9/F//SjB4C5gLgmAMEoiCjmgAd13sDjhwUDgiWghFYCkAPGgAsqTmGW8NX/UOxxKdSeKskAgVAfIiX54NM/+3zywAIAAC2E0nfMOIxZXiMCGPtAGDFVGVm3Lj2JyjoYeSWlYSiwYAak4+gfAABeiZ3WmYEOHN4JnpULAwiFDWRdPlbLKTEHWwu8icLP4HeUVCJIv611aBWPg94gSsYYg6MCjWzzEAGsBUUb0aOiTCD/+5JkNwY122VSI3pVMimD2eg8LD6XLZVLzeT0yKgPZqDBMXi1MRLQpg7tx3LTj1yaeep5JMqr1qtNsSVRSMhRRRONJrGq8yis//qfVbU////nlAqANCaIcThKECJ4DQgyIkLEhIUfenu5Myj4xzh8n1AAgAANx5wSLvohbTNgF///1wQFos7FsTLFqRzPzAWjcRYTQZv///9bUyAAAQCysLA9MCComUtP6DTsmMYgoAaaUkQxIKI1J6HgGIhYDNeThIFiZg4Qc2piR+DiszrzCAEIGmMmDG6EEM1xCcGHx992giQcuYUWqS4qrYEJisEyyowUU2ZQYyYNjL9wKAAy3CsE0l9DmUSq35o4rMYykjyc0IQn5SUGhcaQkLDcqN46RPuNiyDrrHWaXcslX+2c+a236nf//aOniYVC4XioQA6BYD0FotPYXnvZDdqmKyUYVDNpkACA1cNYDvqIw2fhKoD09SX//6iSBxBxKiXAQEgrwS5esuJgDn///+WkasAACAAACwTbDaAYNBoCvMJEBywd22xmMKKQawSXpp4uTBj4//uSZBGE1J1l0+N5LTAtw6jwY2UqUOFfVY0EvMC7iCTNnbDgLxM5RVQIMEoKaBCOU0swAZHxNtlwLFJwKV+lpDTV2HnwGguxly1aaKAXXU9egxFhOKG1HzAkVFAM6ID4FcqRvP3f393xD0qcWlUqOJUVKmtIysUtZd9JbsajMq6Jp/////UOugQYa4DCdB3b/1b6MJY6C1zMJswjGBZM5YGcJWwrChbzRLkOVC9DcVeCoWhfMKn/0zKVH7rfugMEWyS8EEAFdEubHJCU4jRTu0YAQq6higiWPO7D+CXlzG8KoULDpK7QgQHUEuarMQGhqtBdOtdFndRKiFU9RbEnpPYbYvShat6clxMCkjpoNhgmCntbohFEInEct53esDGMIimehYwzFgGZRMZHAEWYSoeYqBHD1OpAZ////z1VFOcCkcLHEx7//HXhUD+8EsZBHQKafackbE+RiEYEHk9O0cZccKHRvCEx2fJZeDy/ajMCWbl9/v8IiCqwACAAAAABpQYDGg0sLfFY74dCJSQDgtECqOBW7jBAFQ2+bGOiSMCrgf/7kmQUhMS3W1RzWCzCMCP5sy8nStHpZVHtPFTAwQgoDNZhSqAGJfE1gvoWtP8Scz1rSMh2cxOUKjpqFuzOZmJsAX9B8DLGlFBtPR2pIpsTdn9qwhjlrPg4Mutcv6+L9rO3o99bJUqNVEdDo6VZXRFNQyypr1Ij2bf///9KqjFUVcw0SFkCzOcQi/+Lwl0N4TaEHQAAB8P4Fia6WjJxdn8mISOFDIABZgaw7oQPC385H4u2RCAC6BB7f++vqE5g4F3ngEAAAAMkZWBEYZ8QK9IBaRKhwDMIWtlLmBC4iDJEkJ4woRX6dIUNmMDqGCwo4UkrNF2lDTCBV7ParIps5q09Fq7ctuWWxROVVAhrinlenVYK8K6OlOjpJ00oafVvnX+HK8zENp1pViKys7sjqVVQyg272YzlEl5bv61oGp////oWwQGoEQU5SARxMY+rlUIAAdYA5DeVoNTBlN9QgLpK0JjVugjgUNjG86GGGwNu6ALk9Z/W+fE4QD/KHC/RTv6agAIAAAABcaTvOY18DNI0tsdU2OdUxYHbGAgYMq1vUgj/+5JkEAREY1fSa2EXMjPj2fFPJ4KRkW1FjeRNwMGPKWRXlTDGA4Qi8GiAwea6okYyLkxc+lCNFjVoyvJPCdvJly7cqXFdqNytz0qct9+20eoOlT7OzHLC5mnxqjbtfq3ol/9EIDXA6vOiYio18Iw4gAdLSFZ/83zD/+//6nZUOdBLEIjBfiR4uhZGbxRf8uSghj+QsskWG+QmHTD0xAwJKL+B2HH9FYJVg6DVVIOg5VRTgFeDcTcHn8ZxMJoKgpBv0/9SYAAAAuBaRfUlAAZvEoNHU5jzpBWKAjACkQITmRckJg1ljF8AqBKEvTKOTAtNdX0MSp4bZAPK54p+pN6p0xW3mqRUU5HZKJHwPVTdHgK+RKc0CJzQXAaBM22kNpXxt/mxlvkV66Mrpd7o0uqC7CzLSpXm5X2T+//////7NDCHDC0KDACIAuNBiYuvQfBMIAAuA1yoF1uocti7Vjux8HHhtF0LG5NraGnbd2m1Nu/VqN/wsAzGVAdCHOP/f3M1VYAAABIAAABXeOHEf4wYUkLNIu0wBk04I4o8ZYTYmSEE//uSZBAAdA9nVPtNFTA0w3pfMweCENlpTa08tMDNDmiQPCy5WjcrO6PHMYMBI4WAWbhICd/sqT7PqH0bs4Q1LE1eocj4bp9Y/DjZIyFZBaRAUz7FHlMt9UuzEVn1VkUyVZ0NszSA6qXLo5Po6XO+3//zf6KxxLgKi1Eh3MUDYBai+31/USyBAAAAAAAAbQBOdNE1xo7UiCq8po1EoROSpCqNS7sYki9u4ycPSwz+L/+eopPANT87/nd3RwAAwAAAC4ykJIVBMxMbjDKMBJpnU/hy9YdQM24xp72Irj0qT0aZA8ppqwyAGoj9vAWfQijOCFCPjOBWRdMZNpo6+m9M5MGSOwAVlBHhC3OT5cD9ph+b8OdsddVZbrk9Hn0Wtkmagq1WobVXrdJNW/V6k0f//v/62EVdAgaoQMxxBJFIpTbxi1AHFMhUeUz59ZecD8xkMVicAP9x4hlY8i9aVkKPXoIZYDTqIB3o1z//ooKtNhCH1SpuEoAAIDAQAABX1uDVUI+ImqSe4CGLDGIpBwshluaOqGmMuQIOD9O+BWA1YJRK/P/7kmQWgFOkW1X7TRUwNMOqBCMnLg2dcWenlFTYzY7npFw0ucKRrx5OHPdR0cjKGcps4xiBYNs67jhacF83WcZ/dmzv/Y5x3o1E58IcmqlM2YdbpVf/TQ+hP/9f7s97OS4YjXIyAxEzL8X5sHAAAAfCFgoYwlJv8W4OdygWXG6DrZtxkgnenKeekMGh3azgdQ8HO9v+ghEItDIwDhgdxKR4AQaRJAL1sgYQRG0aV2oIBuE6pIxHmu3g+AKMScPgxrPTnLDPALCrYzYdI5gmBHwWwT0D5aBiVFrBNHkT9n26P0MJBOhBmI1V6H2tSVSPOOepsjf+uj/p+i//WzDSATpUS0Qx3GdV8X1P1mLQhAGBhRXMvNHXnzSREY+fae581knLpJQVELnxoCwIunGnRbGBbkQt7/+gQlqH4LQiWFD1SsAACQAAA5Wi4S0XiCkAeBVKM3QFC+G2enYFf1Zgg9JI0Clv0FcVe2leCgupxqW2kFHsrBQ3w8KXOm1LVhm0fcr8caxjSEQLr6xWseKIzRcHhGsq7VLpxaCViAfYFi4VXU7/+5JkMILTeR9Va1h54DmjqaFlrKQM7ZdhrBxVGNsO5oy9NLrK0/f/qfCIM0pQkl/etyAf80qPsfYwYRkOe2U6547xTsdGV1HklgE05gqgKXkL0dXwI+g16TuAvIAtqSW3/xhy3DAAaw7EgPaAGKSRLE4gpnUEZF+X6AzoUwX5ACt5CBnJFsoHnmlJFuZpew/RaUb/6rNMQFs8YxBxdlSXLZWqln3x8NLMZkUzXuS6qp0ytSWwJq1NQspC2/o2b/2///f9F5pg55RehWVtE7VQ+4zZCgDhoKSRZaUFlw3IYNAec7sRlvZSo8NI1WPsCjwSlaiyIt8PXqo4AyTb1K6vwtqVYEIM5IqLz4IRMlQzBEpyNMHKAnVB9oHeQUI/4c4jwxNhaQh2lomSjtUTox7Zar/yqvryHtPkyuzKgk/xUX8lJJCQxILvn90JTczU6WdYpVuzf5RaeZpwW1CTSOqIP/9agMOYAwkaEQcMBscCwNCUMCjxgkHg4b/6BxdR0WOZFtvK3+O+Y1vsMSGhVkA1Nr7OzDaeGoZBmgM97nOdQgIQ//uSZEwA03w2XPnoHaw2A5mgYK2iTZldbawkVBjVD6fMfCC5nOfOjdQsC1blMBykfH4aAiZRAMu0j6tK9R1PnvpGNTr7fFS1z3hTJi/aYLiaZZrOFFNuEuCR3LIgYhM4b1fV5UbdsAJUIIKl5SKrHfeptHu67+hUQ7nKTKZWc5j2Y5dvowQu9/tX///7oIUOEBoAMNLdWc97k4kAPgbAAuh0D4OLCLWrAKJj8lTz/Nuj415LAzEu0wpZx4PkEhYD3Lr1H+NAX/8WQdbBEcimFwZwAZWAIhMzMRJBltkOYQDnqSRvuRoJtwghrgBgvCvXInh4IYhgi55+iRZ/OaSolAhxrwX8cykLsShYLDBgosFG+c27o1aMpP3RbcilIpiMdySM6u3P/kn/o1G////UOYQDUo5jUxoheT+1duyYU4AAAAB4AAxsqg41dEIk96GTO1GbqpE0GWlMOqehGBLJeKDMwUF/ElNVCOsuQAYQCAqJCbn/kIMjJEMyIImf21aVF1pKiHJp+nclLit6t4nRWwcIeB2u3Ve1fKhT0k1iAkXXnf/7kmRnAFNWV1z54xUmNkLKSgWsIJBlY3vsILWYvBCp2FYl4rJ/GBG/RyfM8OYkIC8Xxgfz//1P8R139u7S4SiA6DHNPcTh6NEUIQFsaJgVSLiQQUoQpMyjA3+tc/elH1M///+Q4sA4oPAoUHwUVcNmJdLPtSJ7iEdgIAF0o4APg7UXSJ6mS1tYuMCamL8qfMpS+JqEqsXzC2WP/nS2RKivTh0L1+YPldSq4gkXAgAAAJ9nF4tK3Bj16YkvReUnh6ipU2MKtQZDzO6qjFu2VFCs0YlUjZl7VBXf1VvdkPuyr6ioDNOmAR6bJDL//0Tt/KjlUibO04Q600QUVHVkot/9Wfm10f////5SjqGAgMsFDhZ3Z0uUIgAAAADABH7oEzOAEShN7TlLau9eWYVhq9Vdcqln3pLNoC0QQpLtXnvlkqxSy/7RXEV2YY5u/krFwBABgC3bZxIZhhr6V2atCSK+6ZxXDgxQmx/rBN/Pu2zRoe67SihkqnsHRbnAhBu+me/st/4v9HALf0AwcsV/0LocjZiZudtCrmPkP2PlpR+/L5v/+5JkfABTX1da+wkVMDZj6iwBDAbNwWlr7CS0gMGQJkgMJGKvt+53zf5f9T3MKEIJDRJmFLFLJ+SWgsTAL9UyOsV9sRnWJIoZkU3K5eErrhYMikzz95sZCramKamCM82pFTNlZxiCIZlthWVNygcHAAAAALL2lLmcw+WQKCWWzI3pGvkyByyoJmNSmyKrbWPoIB51TSlBrC+t+4zgjrQE3LaljB3WRD2ZjYyycKLlI3MhEqSMlfmdbu9FOOdlM85rsuqpzspU1dSpdVW/fQv+b////61cTIagO4jfbRVvtLEysADKhmhAsnutKNocOhyNYUlMvABg0iwmDQ3cr0lO4BiYJyposLoSWOggshLbXPXf6KZQHBwAHb2odiUpVWLt5L9d9HSWtOdQcKTOy6yMChSDGcHUGhRKLrwA6UAy/qtVqQkrimWtm+pGWLS6Lca6GAWLcAwC+rO6UzjG/7NVm0cvR84mx70KynbVe3Q6eZkCsHP/6f////2RQFRzRQDgpdN/hZ4oA+kUgCQGAXOSkWhDk4i83qqAY1+FH13mUFwC//uSZJqE06RZWHsNLTAyQjjSA1keDkVbX+y8VMDVjuRNDU0o7DqOwAeZjzjckNAoABsIHwZv+7/9RcMSfdWwBAQAAAAADMgVSXfUHQzXCftvV8Fp+wprAVsciJ2RC+EeyN0RE8eDsMJ1jgc0cgDEm7tIU0V9T21gHPzmIDcK1UkrlYWbUJdafkZfxccBx9ZJMSo6tmR4Z52v17tZf+zRNDUfU0367p6b6occdy//D7f///+Z2EAsRRRIVYjRP+1f+S/O9gJyAAD7xdkLJpmxNTFIQs/A2JVBNWxv8NGXCcYdSPgycB2LWCgRnGCNUS9B+r//QrQCSjr0SSAA5bmj0DByoYGLQouMjY9IZe4DCYEp6ZQ18rkdQ+ZPJIS0tAaWLwDthGfKtlS2g2uQAKdxoNC7KnT0ZEbRvm1TVHuarWfiVYqTahl++FWZhyYuv//3lU//9k1697+0jzhFCWUMDIwoTmkixcAsyxrtHiblQBwnc4kcUvt1X/FrpPdfEldZ3n1LkICux4akP4xOpBgyVRg4jpuh6m039SDJucB2hgTHqv/7kmSyBNQ8WFV7OixSMqOpYgctLo6dZWWsHROQ0I6mQHy08aAAAAAACyOMqB5zBDQXwSgFS6CgmcEGJBpirIO/pajr2jO4Ej2Qq0mXQdSCVqcxVUI7Y3cZyBgG42sS+Msn/UAqVJtJWG5uVQwr+TSpCeJDTlNBbCRLcC4GxaTUAsWXvcZ7LRxU+I3qcJKoqy6QWqy2Re1etgjb2xCOLSTmioLnBpAFyILHy8UzCgMXDYib3AtOuxJf2M0jvh2cXeEi78wopDuccBpREWekah5cNUfBKS3JhMbH/8n0UC0MQ5SxZTXQIIABJpI7K8oJJdhR96GZkoxmu3nnTRC1bn4YBdIMEiGb/BnkHZJHAk+NecWU+/gcyM/PZKfKRQUDMg25qmaLBWWonyr8CZ4s1gPKfiWXlC2VGhfl0o+6ItE0bE6Pm0Ucqxv2nLzX/VtP/zSf9DFRp01cuWHxqHEzGHmrPUcOpBlA4AH/GGotdfZXKvLgXjbcZsHVYAp6xZvBTjWWYJfi7Fu6cgf67/8TCojiwwIqhABDis2SYMLQSOFQ9Ej/+5JkvwR0dyRRY3li8DJD2eArDTwQMWtPrLzzALKOaRDxmpFaStMAwMMUDCCAvfh0jDQYBYklwNuWEAS4UJy/iEgMaTy0i+U6gbDGmASJitJAXEQs6kyrILJj2aUOCoi4z+MbLoMMdV7BwbBw22RnIjGEK2kdhgIC1/OAkMu5RjBw3rkOGMOjRVn2U95id2WedOQzPPsVTkCu6udmUt7q9v6v//7fpMjF3MG0+aYNHGQ6jx1GCS0dkgOkA/rAG+dRuQerDytjKIrzitTQFraHLHLKxokvJ9Y61U9yoO5y8zX9uf/+kiLmntIz0sUmgSAnMMAUlCQibpiibCIEhQBBwFNSuEGBxFV9hR3IEGWqGipcMPCNW5C4KAk0aWELEiAUETJI3DHaitHwsPAcU4/SovBVl44OgYYoppKp2FohGa3dRwETmKwmggYgYe5w8Kpo75ZEeKd54wAWGE11xNmSSgTEelws1YLVo8aceyS3Nr+2pjZR9i/Vv69v6t/9fN16VVB5SQgVz6AUzEUEYmKhgod1JWec2jT0E+xQ7/mwtW8J//uSZMYG9S9cTyu7U3AyI8oQLylYVdGdOw5lVMDED2iA/CZAWb7ANIGrSMZgSxHrGAA6CP0+BxEaI9k0WkznCl31Vc9Gt//r01GZEIk18VqAAAAAAQpcHAgX7MLBIOhBlGiIQDoczOAZDCAF2EMMMDzaMdgAc9rIVDIyNA1FVAMmmZADunfAQVBUwJPMx6d7mVjiIfL9j5YAmfCPPF4DCGbtvezgwjQZCNIROV6JjVqDAQlFGIEqRgZ/QA6Qiv8V+gDc9215KXxTTk5OXnk6IcQtQs2TkjULLtWSm3ONzGzx6/5r9O/Q7VeZ/VG/RtmZiAgMsGhc5BAn1EGJiGniHPdCiVONRkd3ME0EVAQAGhQJmoDnL23NtWmjBcdjsSV4pzLLaqQ+GatPw/Raec8x+Uf+VMlTRDjzAAgC4IFAgWA5hFXHT3uAQwXNdI16TjC4SVpX0YNHBoYCopKeMGhk0aJsV6g0FmcTUxFcQWAoGYgOg5gMFrAg0SAJlLMX+LAQiRrT3zV4bwaIzOVZhWYBKryU6MJI+GWNJWg4YB1P83COBf/7kmSpBrXeZU7bulTCLAOaNR8HWFbplT0uZPaIpg6ogPCmycYvjIl5pKpiOPJnGY/RYMKTjROLBd31ZsdN2O/iYYPMMzxuVuPlzjV/+hj/1Tmqe3Xz2zF7rYmNWdjVPgueJgGq7qLrGGzGVtHxMfmP/9jhm94V7LDAa9sJIHY30SYIYh8JLmYQWjkQZ9nta1viF7/hCkUC7V5qgAAAAAAMA5pZtMQxKhT1qAEh2owXxNeEcGgdT4qDzG61AgFeZVMRksSO6IbiAwNiT0BwJeYChc0mgAcdngMAA4wkfG+eNxBGUGSuO/hIkGTSS6IhjGXTEfxTMTDRGYmoaF5XlpHjZyGE3ZI4goC8LO000Ub1NcAeEBcrG3Lcobji5hmhibjxB0RlVXquxvX+j//9OvvXTTicZVzmdBgWJYVID4wUUOFQx3R6t2OcVuKmaAiONcYHgFOG7JR5XcGeGWNqUkhQbhgr1rpQnAe7JX7X2650GQgaa3/5ugliQOQEAsMjaIwMYGfZxxYGBAOWAAiacNA5hYFNJS3NPDYDHZpiUZhwNBj/+5Jkg4b1gmZP45k9Mi9jqcAzClgWuZk8zmVWgLaOpwCMnPCyLABSpJAOZ8A69H/MACErbCTzEy9hjVGq2v4iKBTWFgC09iQp0JXKReYdgA4bgxQsAnY0mk4iKZjULuf1SYFpL4yVdjZm7uO0xCaVgXr1Oc41NOsp7PV2mqc0nXTsXk5xc9ypVj6F3QgKLmfqztPb+e//lP8rxByxUfl5aCkeyoJcFfEOWx4X4hssKOPC3lHC14K4Ia7OtMQYblS1JeXIeWo0cBGtQl7AgBAEpMtyVKRJmKIoS7//+VF5F4AAAAACDrI0KxmHhMewAYKIqHIsmakJCh8FgwAGS0AYsAkDvCVSoPCtlLZx0EApoMpWyAQcYANIOHbTkAZiZACQIcZSsBMnWK9ECg2Bp7F5A5Ame1qRsuEWYsO5hfQVVMQClUsBgIK/cGsisg1dkLSGxuXUrljR6aXbfmTFZFVE0Pej8wx1VtH192/M7f//d/76O8+UUdH3IGAqUaGw4mwQl9TFeSNxxzKED5QkYAAfLNXLudjwhBMpgNR3uCzODjnC//uSZGEGVWdl0FuZPTIvA4liBycuFlmZPA2JfMCeCKdoB+BypGb8YCEetTUc0BpSEC1jEoDWg6vT//sCoBDsrKGA8R/BufeX2WwIis+V3CgczoUBTOe8yAJVUvBSEMlBGyFuyRCEZW5UHI4GSzgCV4GMOBDXyASXVvMvChUaGEXVVxkICHq43S+JPKEEDN8YkOMqcllABQwU0qwNlCpW3zZ2VwCJCKXEBN8hCi3TXY4BBgXG9yqp3/M2ZVICV0UM7ujUKY6Lr7tT/1O//UX//V/1dUexMbqGg+rmpsOAuIJUFxwpq5sv+tqreaauaKq+uEBIAMfDEA5rGIa2RNqwaasVIfCluUbHrBDVg5Gt9GN64cnwTR/iV1XAAAAAASzFKJ/UgjuQIteie/xqhJDJfcvmRHosDQ6o4FpkRGdueVRgyKQr6MIo5hUEBmhohHcOYgQACMQILLOfDClCARSXtwL2OK6E63BUeL1ImAI1diKDHRw1xC9hhDGYlNNgzdF/p6f9jlRkbc9/eep6v1Pe55pue5593U888+qq9X/vq/U/r//7kmREhtVQZtNbeVNwLkIJUwMZHBdxk01t5XTIrohjzAxscP6n9a2U0wZjYXj4AuHRBlx4IUsXj8qXy+PPLlcsPypflhd6AANZ4MzIij0cIJMR0ocscscbSdwKOZj0cERYX+AVRAOtcxk1TS8GaPV+nZpgAAxPw34hOzQwJkKXIUFgw3TfLkhctN7Ig4GQ2HCARiYYEMgMLIzSwJDZ0ldmmhIKEGqGhxZ0a0YmFDgEYUQgzBUrVkNDbCf9/FThy6GrVJKCQ0zmTMnEJTI2qAkMfHNptM4eXMuIQNhwqZbI1SyaT//8umH1tf/k1kvp1PSRlprBWf7hY3aq5VJ6xi1O1TZNdGvqPhv8uqXV/H9/qfr////+ooHpUDw6AOFZUQxe27jqI7uPZ3xFtKLWkErH4W4oCUJI2rkfcW9+/3GVgTIkwFoR8T3NIbDp8wHYd5gsSytGafipVX1qoAAAAAAAABEDBF/eSKSgdRUooSEmz+vMF5ZEafCNGOmCTZ8XGCzEMbRZTI0Cw0ooveWB59lolCXg0oksBwUTYiKgONEGHMX/+5JkI4bU21jUc1ktMi2CGJEAOzYUEZtJbZVdALGIIkQB5FAV0/0WL2NOeW6Sir1pEdjEBf1TJdg5KGOxBdzZmdU1Nf+/fms+pqJ5tOz6Nc5ylQOsYXspisrzLf5H5HYtMVXT/X/+lSkA0IACEAvLbXzRYLtUdhLEARdSMWVLDTXTFhEwYLS6NKLRjFPzLlQK+gWXWQ5/s/0duj////vV30XX7v/fgAAJv2g+IDsmS7snBDEGDzgqImTE49Lv6yAyuqHlRk6ZxoVEYWBSUwoDOTig5FEIkCBs/ViBRMogqQwMrZKyNkRiQXJ2rNUDkeTshLAEmXJ38aqHIz/tVHCIeR0y2TiASHpZDdk6bSGj/fJZL//NMjSOyGfCGx6zJry5S/r0f8kiCeq3a3/OT/6+6lnUODgUfgYliwUY9lPlpYrlf8oPsqzgAFYCfxNAwglIW8M/1ng6Rf5US6U7za9EZgQxDFLTBIZylHbo//////3/uoAAEAAAAAAgRSfHMv6PLcHQIYKiCwA9iDBgkUJFTYC75ltGTGDlo3m2j6iCVwUF//uSZBeE1QplUvN5PTIu4giRAZsSkU2dU+xorcDGiKOIHmhgDvo0dAFaQwaCUQaCXlCoKaZTO4rAAs1qIoJy/UGu4tAWG5BaVafTdUhDAeFnngQjNbAFTOw5xMGr3V5/se0t7q2XXNmoaylTLIbmHVsYn2zazt0ejz5TVlOHkb////15lhuhI0EzyLkDFv2ol/Rc0fBFkA5eHAku8w5CSaLqnq1ZbJnMapf/uH8p3IBoSpI3WdOTNV2UNwWavMP///////TYAAAAAW3QlUBg5CBhFr6cEzatcqn8avJqImuTM/gtOU2ApprRwaKE+6QakCwtAU2RzxINjFFaSUalS5sUhf0qdV6UxFeVNfVQTPmnIJRMF2qRRum1nTb13L+rU/iONSgx7EIdw7ZA6iIYs7tVv/K31TR//Mf//R4gPBBdQSHAFIRRbo+dtOv8tRJgw48JXDjdVrqYKqhVcnEQozCM2rdVHcFB4PhgZCkRMBAFbXdPx2PCEaSsouI2l0VR9FWAIDAAAAAAJcYa8qnHiTBVKJ3BKRPqHYQNwWH+C0AILf/7kmQQBPRyZtR7OhRQMwIZEAM7FhI5YU+NbFFAzQ4mAK0U+WA4OKBOsHFzjlTgFGeAeABGFLh5qQaKcuRBSeVxeDjYYrBxHKnXm7tRr6hzFnxQQA5LA7+qb00euLUp7Eftf4RvRmer0VtXnbZXxaIR0ldUJIl/ajyqiakOxUJ////PcOKBihQyqcYU6L///8wtPoZkdDA7k4voBsHClSBsejr1MdAJqZyIiwW9TETJlQMZXwFCY4N+MkDMVGzJQecbd+NnKAGAArh+ZHISI0PFYbUrNqDU+7gUMCAG870CKAPJ0ok6jMnx56yVCk6kUFAJsRgQIGMTTWltGXTF803FfSKGWnRKo0uYyru+06tBSL6/ZMsIFQVpr1LPZZcpKziVqSbr90dzE1vvlMtTZ0dUMZ+Qzyu7zVTb/yejxis3//5GoyWdWYWUhilCigVJrOQFqW2kAhv6MGaufXwQFnWe3NSt75AVBpmCE84AoCOQ1U83Bf50CBE102MiFfhhvCp3z6nAAp6hoPnVwIgUAAACujkRU6gskzVPLEZTMoSqeQf/+5BkC4BUNWdU6yEXMDaDmdgHL0qQ3XFLrSxUwM8OqKwcLLgGIgVbU1S6wQAkqTCl0H8SqUvRDFgYcdpGt+uROmo8YnTb33uUlzw2/vMZptp+dYE40dl0AxmxGrkOzVqY7vEoQnTmniIk9jVEzCQoiMImYciEJGP/Kt5CQv/+nb6lqUZ1KsEKcSgo5layv//dIIU4QAAAB8RISkhKrF+NjVmYnC4QJCuJTZjY0KiKJ55quDJ4BGQlKUieG8pTyz/5fP+s2SKPMih0UAEAAAAAS0NpzJYUaY4PRnyf4L911s9AIw0ZVm21khCiCI+AQRMAkyd5lAbgv5BYsaVzH1Db5FTES2NGK7ESJJ4KAcaYgBmiRBOosQR8/IhBZrketFmMqsiN5zssllOqsrFOViu5iXI7y0Mn+ZqIxCf////qtDXkVzh0YSEAmKEpwCl7gRIMHQAF3HUkHNaiEL7JVbHEqPQme/71J0tPvwI7gsSJwVSijT83qHIVMiDj2s3EUeyHH9U0WcAAAAACtAgJbKLgzdGAATRVyGYXi7owFAszc0b/+5JkDgJ0fFrR03gswDZDmfA3LEoP+ZVRrLyzCNKOaBCsNTC/CmqETQySQCEVDlGSsxEa07F2MkfE8q7oh1IdqLANDsZJTUFTSHG/YhaQMCUsHkT4tTIzqMSjNu7N5680iXT3v/v1IqiCPK3zo/1fneV4uBHoQyDyvEGr/6CoowgLqn///37tvSNIysrmFxcpdOZilzDBb7JAQd7Yi4r/UajaQatMPw+xmch80WAOw/jEoYKDlJw46VE6cwM1PoSLlKFaszMzqJSShNJJfwAAIAF/cdVf8OGSARmQtwTn3SxiEBB4sUrqoF7ZidSdFjJfOKPFCsbgABSQdmELWz02L++T4e3w1G3RfHclccVxWalLxHq4MV4qfb3/1TxX/+pX/XKaxTGKP2E1xTM3/6GDzGGiTf///mfRjKc6Koo5BI7hiVMZrEzvl3dSDZ5RQAOlBHB4ur0CIkFWHpT9eVyHlaRFXBXYbl5Qph6EhvrK8GdwN2tTcWgaKr/pHi4JcPwUqCrABAAAtBwVVkGTGc00QJZlGjkCkOP0G0Gw7jUzgRRk//uSZA+AdHha0Ut4LTI0Y6oENwdKEZ1xU+08VMjNjmbBLS1orS1GaJHkOnYOauQh4dOQe/IBSyyT80YAHo39CAiRmMMwGp0MHMwGjwZGGDoEo2+gBSqWgoE94MoY2/Pv2zV+4P+gofGBQ/H/8m/mnOjbvF1fGj2mZr0t//jf///873VnHHyHKgSOUYMrGvm7av8HwBWAAAB1qXBCVWxMhhmdjhbmFU7InZmqprAlZUjqBYjWyaYpwGClx8Yygv/6ARMGwTCQNCbSAAgCIAAACu0bYxAAeMLRx4O+E0YmQzJPxlBE8ft0kCy5lNC09BYDdwRPGiMtbOFgqZsdgtAesMK4Peax3mVSM4HlJAELRsRJC4wlxySTPYzLqAupI/9uEHPt+tTqagl6vvz0IWjs5UYoO7zv/InyP/t/T0ferOcxBThxyFDBXBOJIwI55xpNZVKLhuW+sjQGSPIQNVa7StKBQJRnTWgsFV8X3NVPKxq1MxUKI0StynLuKY3u2d90r///StzkkgvdoAQCAAAAlSThKlf42ohJJsqBAzP1It1Eaf/7kmQMgkQuWlRrLxUiM4OZYAdRLhJNZUuN5E3Ixg4m6ByIuD+yOMDJpcllCxwMXF70nK2kCTTl2iYyVqkkLGztKGiNFiQ0nrSvL4ihPkPaB60MQ9oB7itaGk2jaaAIaDAh44LhWp2bbUm7EU5qO6aYdq6lWc2ET/3//7fVf/LqWUilQiocuEukbVfeuj9DrCfk3EzDOR0LZzwIGmbIBoGnQ7GocMnQX8QpT46D7HkJCKRiqJoTD/SNBwAPN+r/9FhuigGgAABAH4PQqmoYYzCA40f+QGjuSiEZEQUa6DqXeKEKZ7AYgYgYkPQtKNFlJqiKgoP6Yg2YKwDy75tLAg6l9FDI8Q6dCpUkXPUKOo8RPx9XCl89D4WDbeem2mY4r4aZG6KYoJ3EzbPr9QojUtxNAyVB6I0yocCJKU+Vsb5Sf//+//6qjHRdBEog64RiI4OyIaPBHNGgAgWgAcyNsQVOgTjsg9Ns2UJfHtSDwEm8gwGC0TLXiCjQCFVQQg256l/+3/UBd9P0qpAAMCIAAABySNAYrZBYJFHjLcTBEaANXj7/+5JkDIAkFFlW+ywdIjUDmfgHAi4R8RFXR6R0gLuLKHQWDLjlUBzJYoqj5CZt8F/178Or3+AU6V6UjvK+PNjFyJovQvtJjOam5hQrEYsVPiMWzGIWztdyhFXNK8iZGm78QtJu5wuInTOIehZn7noW7738un7/l/7/PRP/T01Adk3eYMeNo+K/3cmVtPCAQDABj79Q+ETURSwjD8NiaFTOQ8kO0sECOZjVFLqv0pXZzkEFgY2ADBACBjfA+Bj/3Zen/rwAQAAA2xKUvo+QAaAISajmAhDiG6EhHC0NZBScqF6xM0I/idIVtTC3ISrTlJyBllUKilEiJmqIhU0sQkqEhBEMoRSAUNAQEKPZmXjHVJlLY9VwoCoYCFUBATCgIkEBCqAgRhQEZgIVQwEYUBWM0ZjqrAyxmOqsChIGgKGip0RLOlXEVh3BqsFTsjuBnEup6xYAAAATgOUFmVrZi67LTy1a09xWQSawqCUSlUyq/6qWqiQ38sDXkZ7w61X89/8lBAAEwWuPisK12SMuZkDlSqG3YYk4KwSDzBs4JRNatadp//uSZBCAQ5JmyrMGLaI7Y9lWBSMuCbGfGSYYS8D0D+IgFiCQrSxn3LqtCgWJT0zlDOGLsgg78BH7AYc1mOKdmbZ9Pi0rxla6qRUuz2LaUxxxHTJNvvbans7odnVl6t0UxypapO9/r9VRdFR/////dgYAQkFojQABSHpoCOJsw1TTKbpSl4xW2jQ8ZbYdDh84ygQVEsWeWrLKCdzICFg+Zag840XOCV4DU2Eujmku+y9YCCSystHNRy0fHQVAVN4njkjfLYagFPnoTselzRp0VrbFGnFXl5s0/QU6tReht1XYxUf+7Ijtp7rt6/Qu/RN+npp/Xv3Tf//////l+UKYAQHJhXKwRP4l1rrWq01kmh0SEphZgjLH+09rDLXC6xyvK8mjAEBc6mlRFz+yv6Ldf1e5lLUe9H0/+voJKkAAAqkTNCRsoSBm3hQmEKe06MwXfReQV/bQ0SOfK5Ulw5ytp5hrUuNvFHpkxGlNGFL9QkuZuFTOTmEkRsl6M8rd01u2dqPYLc1SWfdQRm9NjtIihr9k2E0eGFpzlowClbcQ5y0Jjf/7kkQzAfJPaEEoIS30Vq0IAAwlnkmwVvSghGEBOggeQAAMCUMQsSO8zGGDPIttjTsjmT5Geo5J63MqzNR1ZFVDiLGKKmss+svszINKUzsaauqLVdWypc3MYLHwjnRACEmsTNHarDVCh0ozf8b/Y4xhRK3uWGlgq4GtZ2p5V0kIgaBo9EQNFZUFQVGQVcsOkVTyjxIRAqCvBVQUHg0HcselYa/iUS94lcoGzxbZs6FAVUp/GZmZfUKC5fFyG//y5AoKK/J/Ap4K4bFxBQVg7woKKsgporIUFNHf/8KAuT/+E/Ib///Xf4VkFfCuCmhR3hT//5oQ23Arppu6EEjA01Vlljo7kZMssljkatVlljkZkytZZLDJllUMDlR0M1ZZZZKhkyy2WOhkZqyyypDI1ay2WOhkbK1BAwMAWSlaaog5YKJVVBiqIGqrpEogYJppAxCUJppqiLBIUSqDBwA/WzxUVb4sLf//WKs6xQWb1Cwt8VZ/4qKeoWFvULCorrFRVnFRUU1iosLVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVX/+5JkU4/zCUIfACEYIitAFEEAAAAAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
+    type="audio/mpeg"
+  >
+</audio>
+
+<audio id="barkSound" preload="auto">
+  <source
+    src="data:audio/mpeg;base64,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MDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+5Jki4/ziWeskEg2uiRpNeIAAo5AAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
+    type="audio/mpeg"
+    >
+</audio>
+
+
+
+
+
+
+
+
+
+
+
+<!-- MOCHI MUSIC ROOM -->
+<div id="mochiMusicRoom" class="mochi-music-room" role="dialog"
+     aria-modal="true" aria-labelledby="musicRoomTitle" tabindex="-1" hidden>
+    <div class="mochi-music-card">
+
+        <div class="music-header">
+            <div>
+                <div class="music-eyebrow">♡ MOCHI'S LITTLE WORLD ♡</div>
+                <h2 id="musicRoomTitle">Music Room 🎧</h2>
+                <p>little songs, little feelings</p>
+            </div>
+            <button id="closeMusicRoom" class="music-close"
+                    aria-label="Minimize music player">×</button>
+        </div>
+
+        <div class="music-now-playing">
+            <div class="music-disc">🎀</div>
+            <div class="music-track-info">
+                <strong id="musicSongTitle">Choose a song ♡</strong>
+                <span id="musicSongArtist">Mochi's playlist</span>
+                <span id="musicStatus">Select a song to begin</span>
+            </div>
+        </div>
+
+        <div class="music-video-wrap">
+            <div id="musicOffline" hidden>
+                <span>📡</span>
+                <strong>Oopsie! You're offline.</strong>
+                <p>Connect to the internet to play music ♡</p>
+            </div>
+            <div id="musicEmpty" class="music-empty">
+                <span>🎵</span>
+                <p>Add your favorite YouTube songs in the playlist code!</p>
+            </div>
+            <div id="musicVideo" hidden></div>
+            <p id="musicFallback" class="music-fallback" hidden>
+                <a id="musicFallbackLink" target="_blank" rel="noopener noreferrer">
+                    Watch this song on YouTube ♡
+                </a>
+            </p>
+        </div>
+
+        <div class="music-controls">
+            <button id="musicPrevious" aria-label="Previous song">|◀</button>
+            <button id="musicPlayPause" class="music-main-control"
+                    aria-label="Play or pause">▶</button>
+            <button id="musicNext" aria-label="Next song">▶|</button>
+        </div>
+
+        <div class="music-playlist-heading">
+            <strong>♡ THE PLAYLIST ♡</strong>
+            <span id="musicSongCount">0 songs</span>
+        </div>
+
+        <div id="musicPlaylist" class="music-playlist"></div>
+
+        <div class="music-footer">
+            made with love & pink pixels ♡
+        </div>
+    </div>
+    <div id="musicMiniActions" class="music-mini-actions" hidden>
+        <button id="expandMusicRoom" type="button">Open playlist ♡</button>
+        <button id="stopBackgroundMusic" type="button"
+                aria-label="Stop music and close player">×</button>
+    </div>
+</div>
+
+
+</body>
+</html>
