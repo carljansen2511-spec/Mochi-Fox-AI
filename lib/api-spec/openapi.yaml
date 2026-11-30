@@ -1,0 +1,120 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: mochi-fox
+    description: Mochi Fox AI chat
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /mochi-fox/chat:
+    post:
+      operationId: sendMochiFoxChat
+      tags: [mochi-fox]
+      summary: Send a message to Mochi Fox AI
+      description: Sends the conversation and optional website source context to OpenAI.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MochiFoxChatInput"
+      responses:
+        "200":
+          description: Assistant reply
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MochiFoxChatReply"
+        "400":
+          description: Invalid chat request
+        "503":
+          description: OpenAI is not configured
+        "502":
+          description: OpenAI request failed
+  /chat:
+    post:
+      operationId: sendMochiFoxCompanionChat
+      tags: [mochi-fox]
+      summary: Send a message to the Mochi Fox website companion
+      description: Sends the visitor conversation to Mochi Fox's companion persona.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MochiFoxChatInput"
+      responses:
+        "200":
+          description: Companion reply
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MochiFoxChatReply"
+        "400":
+          description: Invalid chat request
+        "503":
+          description: OpenAI is not configured
+        "502":
+          description: OpenAI request failed
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    MochiFoxChatMessage:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+          minLength: 1
+          maxLength: 12000
+      required: [role, content]
+    MochiFoxChatInput:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/MochiFoxChatMessage"
+          minItems: 1
+          maxItems: 30
+        projectContext:
+          type: string
+          maxLength: 16000
+      required: [messages]
+    MochiFoxChatReply:
+      type: object
+      properties:
+        content:
+          type: string
+        model:
+          type: string
+      required: [content, model]
+

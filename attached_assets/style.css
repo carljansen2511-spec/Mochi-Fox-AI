@@ -1,0 +1,2422 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: #99466e;
+    font-family: 'Press Start 2P', cursive;
+    background-color: #ffe6f0;
+    background-image: radial-gradient(#f7a8ca 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.heart-garland {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 64px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.heart-garland svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.garland-string {
+    fill: none;
+    stroke: #d875a3;
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+}
+
+.garland-hearts {
+    fill: #ef77aa;
+    stroke: #fff5fa;
+    stroke-width: 2px;
+    paint-order: stroke;
+    text-anchor: middle;
+    font-family: Arial, sans-serif;
+    font-size: 19px;
+}
+
+.garland-hearts text {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: garlandHeartBob 2s ease-in-out infinite;
+}
+
+.garland-hearts text:nth-child(2n) {
+    animation-delay: 0.45s;
+}
+
+.garland-hearts text:nth-child(3n) {
+    animation-delay: 0.9s;
+}
+
+@keyframes garlandHeartBob {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-4px) scale(1.12); }
+}
+
+.tab-navigation {
+    position: relative;
+    z-index: 2;
+    padding: 0 30px;
+}
+
+.tab-lace {
+    height: 14px;
+    background:
+        radial-gradient(
+            circle at 8px 0,
+            transparent 5px,
+            #ee9ec2 5.5px,
+            #ee9ec2 6.5px,
+            transparent 7px
+        ) 0 0 / 16px 12px repeat-x;
+    border-top: 1px solid #ee9ec2;
+}
+
+.tab-bow {
+    position: absolute;
+    top: 35px;
+    z-index: 3;
+    font-size: 20px;
+    filter: drop-shadow(1px 2px 0 #d875a3);
+    pointer-events: none;
+}
+
+.tab-bow-start {
+    left: 7px;
+}
+
+.tab-bow-end {
+    right: 7px;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    list-style: none;
+    margin: 0;
+    padding: 10px 4px 30px;
+    position: relative;
+}
+
+.tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    min-height: 48px;
+    padding: 10px 13px;
+    font-family: inherit;
+    font-size: 9px;
+    color: #b65383;
+    background:
+        linear-gradient(135deg, transparent 49%, #f8c9de 50%, transparent 52%)
+            bottom left / 50% 12px no-repeat,
+        linear-gradient(225deg, transparent 49%, #f8c9de 50%, transparent 52%)
+            bottom right / 50% 12px no-repeat,
+        #fff5fa;
+    border: 3px solid #e98cb6;
+    border-bottom-width: 5px;
+    border-radius: 4px 4px 9px 9px;
+    box-shadow:
+        3px 3px 0 #d875a3,
+        inset 0 0 0 2px #fff;
+    transition:
+        transform 0.16s steps(3),
+        color 0.16s ease,
+        background-color 0.16s ease,
+        box-shadow 0.16s ease;
+}
+
+.tab-icon {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.tab-label {
+    white-space: nowrap;
+}
+
+.tab-stamp {
+    display: grid;
+    width: 19px;
+    height: 19px;
+    place-items: center;
+    margin-left: 2px;
+    border: 1px solid #ee9ec2;
+    border-radius: 50%;
+    color: #d875a3;
+    background: #ffe6f0;
+    font: 15px/1 Arial, sans-serif;
+    transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.tab-selected-marker {
+    position: absolute;
+    top: -10px;
+    right: 5px;
+    display: none;
+    padding: 3px 5px;
+    color: #fff;
+    background: #c95c8e;
+    border: 1px solid #fff5fa;
+    box-shadow: 2px 2px 0 #b65383;
+    font-size: 6px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.tab-ribbon {
+    position: absolute;
+    right: 12px;
+    bottom: -10px;
+    left: 12px;
+    height: 5px;
+    background: #d875a3;
+    clip-path: polygon(0 0, 100% 0, 92% 50%, 100% 100%, 0 100%, 8% 50%);
+    opacity: 0;
+    transform: scaleX(0.4);
+    transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.tab.active .tab-selected-marker {
+    display: block;
+}
+
+.tab.active .tab-ribbon {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+.tab.active .tab-stamp {
+    color: #fff;
+    background: #c95c8e;
+    border-color: #fff;
+}
+
+.tab:hover {
+    z-index: 2;
+    transform: translateY(-4px);
+    box-shadow: 4px 6px 0 #d875a3, inset 0 0 0 2px #fff;
+}
+
+.tab.active {
+    color: #fff;
+    background-color: #d875a3;
+    border-color: #c95c8e;
+    box-shadow:
+        3px 4px 0 #b65383,
+        inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+    animation: tabPop 0.28s steps(4);
+}
+
+.tab.active::before {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    color: #e46eaa;
+    content: "♥";
+    font: 15px/1 Arial, sans-serif;
+    text-shadow: 1px 1px 0 #fff5fa;
+    transform: translateX(-50%);
+    animation: selectedHeart 0.45s ease-out both;
+}
+
+.tab.active::after {
+    position: absolute;
+    top: -14px;
+    right: -8px;
+    color: #ef77aa;
+    content: "✦";
+    font: 11px/1 Arial, sans-serif;
+    animation: tabSparkle 0.8s steps(3) infinite alternate;
+}
+
+.tab:active {
+    transform: translateY(1px);
+}
+
+@keyframes tabPop {
+    0% { transform: scale(0.92); }
+    70% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+@keyframes selectedHeart {
+    from { opacity: 0; transform: translate(-50%, 5px) scale(0.5); }
+    to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes tabSparkle {
+    from { opacity: 0.4; transform: scale(0.8) rotate(-12deg); }
+    to { opacity: 1; transform: scale(1.2) rotate(12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .garland-hearts text {
+        animation: none;
+    }
+
+    .tab,
+    .tab-stamp,
+    .tab-ribbon,
+    .tab.active::before,
+    .tab.active::after {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* =========================
+   WELCOME BANNER
+========================= */
+
+.welcome {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 25px 15px;
+    margin: 15px auto 30px;
+    width: min(95%, 750px);
+    background: #fff0f7;
+    border: 4px solid #f4a1c8;
+    box-shadow: 7px 7px 0 #d875a3;
+}
+
+.pixel-bow {
+    font-size: 36px;
+    animation: bounce 1.5s steps(4) infinite;
+}
+
+.welcome .small-text {
+    font-size: 8px;
+    color: #d875a3;
+    line-height: 2;
+}
+
+.welcome h1 {
+    margin: 15px 0;
+    font-size: clamp(14px, 3vw, 22px);
+    line-height: 1.8;
+}
+
+.welcome .subtitle {
+    font-family: monospace;
+    font-size: 16px;
+    color: #bd6790;
+}
+
+.pixel-cat {
+    font-size: 42px;
+    margin-top: 15px;
+    animation: bounce 1s steps(3) infinite;
+}
+
+/* =========================
+   TAB CONTENT
+========================= */
+
+.tab-content {
+    position: relative;
+    z-index: 1;
+    width: min(90%, 720px);
+    margin: 25px auto;
+    padding: 30px;
+    background: #fff7fb;
+    border: 4px solid #ee9ec2;
+    box-shadow: 8px 8px 0 #d875a3;
+}
+
+[data-tab-content] {
+    display: none;
+}
+
+.active[data-tab-content] {
+    display: block;
+    animation: appear 0.35s steps(5);
+}
+
+.tab-content h1 {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #e46eaa;
+}
+
+.tab-content p {
+    font-family: monospace;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.pixel-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.pixel-hearts span {
+    position: absolute;
+    bottom: -40px;
+    font-family: monospace;
+    font-size: 32px;
+    color: #f078ad;
+    animation: float 9s linear infinite;
+}
+
+.pixel-hearts span:nth-child(1) { left: 10%; }
+.pixel-hearts span:nth-child(2) { left: 30%; animation-delay: 2s; }
+.pixel-hearts span:nth-child(3) { left: 50%; animation-delay: 4s; }
+.pixel-hearts span:nth-child(4) { left: 70%; animation-delay: 1s; }
+.pixel-hearts span:nth-child(5) { left: 90%; animation-delay: 3s; }
+
+/* =========================
+   GENERAL ANIMATIONS
+========================= */
+
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-110vh); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+::selection {
+    color: white;
+    background: #e875aa;
+}
+
+/* =========================
+   FULL-SCREEN COVER
+========================= */
+
+.cover {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background-color: #ffe6f0;
+    background-image: radial-gradient(#f7a8ca 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+    transition: transform 0.9s cubic-bezier(.7, 0, .2, 1);
+}
+
+.cover-card {
+    width: min(100%, 650px);
+    padding: 35px 20px;
+    text-align: center;
+    background: #fff5fa;
+    border: 4px solid #ee9ec2;
+    box-shadow: 9px 9px 0 #d875a3;
+}
+
+.cover-bow {
+    font-size: 45px;
+    animation: bounce 1.3s steps(4) infinite;
+}
+
+.cover-label {
+    font-size: 9px;
+    line-height: 2.2;
+    color: #d875a3;
+}
+
+.cover-card h1 {
+    font-size: clamp(15px, 3vw, 24px);
+    line-height: 1.8;
+    color: #e46eaa;
+}
+
+.cover-message {
+    font-family: monospace;
+    font-size: 19px;
+    line-height: 1.8;
+    color: #99466e;
+}
+
+.cover-cat {
+    font-size: 45px;
+    margin: 15px 0;
+    animation: bounce 1s steps(3) infinite;
+}
+
+.cover-hint {
+    font-size: 8px;
+    line-height: 2;
+    color: #bd6790;
+    animation: hintBlink 1.5s steps(2) infinite;
+}
+
+/* Side switch */
+
+.cover-switch {
+    position: fixed;
+    z-index:100;
+    top: 25%;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 12px;
+    border: 3px solid #d875a3;
+    border-right: none;
+    background: #f48db9;
+    color: white;
+    font-family: inherit;
+    font-size: 8px;
+    cursor: pointer;
+    box-shadow: -4px 4px 0 #c95c8e;
+    transition: background 0.2s, padding 0.2s;
+}
+
+.cover-switch:hover {
+    padding-right: 20px;
+    background: #e66da3;
+}
+
+#switchIcon {
+    font-size: 25px;
+    transition: transform 0.4s;
+}
+
+.cover-switch:active #switchIcon {
+    transform: rotate(180deg);
+}
+
+body.cover-open .cover {
+    transform: translateY(-105%);
+}
+
+body.cover-open .cover-switch {
+    background: #d875a3;
+}
+
+body.cover-open #switchIcon {
+    transform: rotate(180deg);
+}
+
+@keyframes hintBlink {
+    50% { opacity: 0.45; }
+}
+
+/* =========================
+   MOCHI FOX WIDGET
+========================= */
+
+.fox-widget {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    font-family: 'Press Start 2P', cursive;
+}
+
+.fox-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    color: #99466e;
+    transform-origin: center bottom;
+    animation: mochi-idle 2s steps(5, end) infinite;
+}
+
+/* Large custom SVG */
+.pixel-fox {
+    display: block;
+    width: 190px;
+    height: 190px;
+    overflow: visible;
+    image-rendering: pixelated;
+    shape-rendering: crispEdges;
+    filter: drop-shadow(5px 6px 0 #e7a0bd);
+    transform-origin: center bottom;
+    flex-shrink: 0;
+}
+
+.fox-button:hover .pixel-fox {
+    animation: mochi-excited 0.5s steps(4, end) infinite;
+}
+
+.fox-button:active .pixel-fox {
+    animation: mochi-jump 0.4s steps(4, end);
+}
+
+.fox-name {
+    padding: 8px 10px;
+    background: #fff5fa;
+    border: 2px solid #e98cb6;
+    box-shadow: 3px 3px 0 #d875a3;
+    font-size: 8px;
+}
+
+.fox-speech {
+    padding: 8px 10px;
+    background: white;
+    border: 2px solid #ee9ec2;
+    box-shadow: 3px 3px 0 #f2c3d8;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+/* Mochi animations */
+
+@keyframes mochi-idle {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(-4px); }
+    50% { transform: translateY(-10px); }
+    75% { transform: translateY(-4px); }
+}
+
+@keyframes mochi-excited {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    25% { transform: translateY(-8px) rotate(-4deg); }
+    50% { transform: translateY(-16px); }
+    75% { transform: translateY(-6px) rotate(4deg); }
+}
+
+@keyframes mochi-jump {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.05); }
+}
+
+/* =========================
+   CHAT WINDOW
+========================= */
+
+.fox-chat {
+    width: min(340px, calc(100vw - 28px));
+    height: min(430px, 65vh);
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff7fb;
+    border: 3px solid #ee9ec2;
+    box-shadow: 7px 7px 0 #d875a3;
+}
+
+.fox-chat[hidden] {
+    display: none !important;
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px;
+    color: #99466e;
+    background: #ffe1ef;
+    border-bottom: 3px solid #ee9ec2;
+}
+
+.chat-header strong {
+    font-size: 9px;
+    line-height: 2;
+}
+
+.chat-header p {
+    margin: 4px 0 0;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.chat-close {
+    border: 0;
+    background: transparent;
+    color: #99466e;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.chat-messages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    padding: 14px;
+}
+
+.chat-bubble {
+    max-width: 88%;
+    padding: 11px;
+    border: 2px solid #ee9ec2;
+    box-shadow: 3px 3px 0 #f2c3d8;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    font-family: monospace;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.fox-reply {
+    align-self: flex-start;
+    background: #fff;
+}
+
+.user-reply {
+    align-self: flex-end;
+    background: #ffe1ef;
+}
+
+.chat-form {
+    display: flex;
+    gap: 7px;
+    padding: 10px;
+    border-top: 2px solid #ee9ec2;
+}
+
+.chat-form input {
+    width: 0;
+    min-width: 0;
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #e98cb6;
+    outline-color: #d875a3;
+    background: white;
+    color: #99466e;
+    font-family: monospace;
+    font-size: 14px;
+}
+
+.chat-form button {
+    padding: 10px 13px;
+    border: 2px solid #d875a3;
+    background: #f48db9;
+    color: white;
+    cursor: pointer;
+}
+
+.chat-form button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.chat-note {
+    margin: 0;
+    padding: 0 10px 10px;
+    background: #fff7fb;
+    color: #bd6790;
+    font-family: monospace;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* =========================
+   MOCHI RANDOM SPEECH
+========================= */
+
+.mochi-random-bubble {
+    position: fixed;
+    right: 18px;
+    bottom: 300px;
+    right:100px;
+    z-index: 29;
+    width: fit-content;
+    max-width: 160px;
+    padding: 9px 11px;
+    background: #ffe4f1;
+    color: #9b4774;
+    border: 2px solid #f5a6ce;
+    border-radius: 10px;
+    box-shadow: 3px 3px 0 #e9a0c2;
+    font-family: monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    animation: mochi-pop 0.25s ease-out;
+}
+
+.mochi-random-bubble[hidden] {
+    display: none !important;
+}
+
+@keyframes mochi-pop {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   MOBILE LAYOUT
+========================= */
+
+@media (max-width: 480px) {
+    .tab-navigation {
+        padding-right: 22px;
+        padding-left: 22px;
+    }
+
+    .tabs {
+        gap: 12px 9px;
+    }
+
+    .tab {
+        gap: 5px;
+        min-height: 42px;
+        padding: 8px 9px;
+        font-size: 7px;
+    }
+
+    .tab-icon {
+        font-size: 13px;
+    }
+
+    .tab-stamp {
+        width: 16px;
+        height: 16px;
+        font-size: 13px;
+    }
+
+    .tab-bow {
+        top: 30px;
+        font-size: 16px;
+    }
+
+    .tab-content {
+        padding: 18px;
+    }
+
+    .tab-content h1 {
+        font-size: 14px;
+    }
+
+    .cover-card {
+        padding: 25px 12px;
+    }
+
+    .cover-label,
+    .cover-hint {
+        font-size: 7px;
+    }
+
+    .cover-switch {
+        padding: 14px 8px;
+        font-size: 7px;
+    }
+
+    .fox-widget {
+        right: 8px;
+        bottom: 8px;
+    }
+
+    .pixel-fox {
+        width: 155px;
+        height: 155px;
+    }
+
+    .fox-chat {
+        height: min(400px, 60vh);
+    }
+
+    .mochi-random-bubble {
+        right: 8px;
+        bottom: 200px;
+        max-width: 140px;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .fox-button,
+    .pixel-fox,
+    .pixel-bow,
+    .pixel-cat,
+    .cover-bow,
+    .cover-cat,
+    .cover-hint,
+    .mochi-random-bubble {
+        animation: none !important;
+    }
+}
+
+.pixel-art-container {
+  font-size: 2.2727px;
+}
+
+.pixel-art {
+  position: relative;
+  width: 88em;
+  height: 83em;
+}
+
+.pixel-fox {
+  shape-rendering: geometricPrecision;
+  image-rendering: pixelated;
+}
+
+/* =========================
+   MOCHI NATURAL BLINKING
+========================= */
+
+.mochi-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mochi-blink 4s steps(1, end) infinite;
+}
+
+/* Eyes blink together, with a slight delay */
+.mochi-eye-right {
+    animation-delay: 0.06s;
+}
+
+@keyframes mochi-blink {
+    0%, 94%, 100% {
+        transform: scaleY(1);
+    }
+
+    95%, 98% {
+        transform: scaleY(0.08);
+    }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+    .mochi-eye {
+        animation: none !important;
+    }
+}
+
+/* ===== ROUND 3D MOCHI ACTION BUTTONS ===== */
+
+.cover-pet-actions {
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+
+    z-index: 5;
+}
+
+/* Individual round buttons */
+.pet-action {
+    position: relative;
+
+    width: 76px;
+    height: 76px;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    border: 3px solid #ffb6d5;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #fffaff 0%,
+        #ffd9eb 55%,
+        #ffb9d8 100%
+    );
+
+    box-shadow:
+        0 7px 0 #d96f9f,
+        0 10px 14px rgba(180, 75, 125, 0.22),
+        inset 0 4px 5px rgba(255, 255, 255, 0.95),
+        inset 0 -4px 6px rgba(218, 104, 157, 0.2);
+
+    color: #b94f83;
+    font-family: 'Press Start 2P', cursive;
+
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+        transform 0.16s ease,
+        box-shadow 0.16s ease,
+        filter 0.16s ease;
+
+    animation: mochiButtonFloat 2.4s ease-in-out infinite;
+}
+
+/* Different timing makes them feel alive */
+.pet-action:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.pet-action:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.pet-action:nth-child(4) {
+    animation-delay: 0.6s;
+}
+
+/* Logo */
+.pet-action .action-logo {
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 0 rgba(190, 85, 135, 0.18));
+}
+
+/* Text underneath each logo */
+.pet-action span:last-child {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 7px;
+    line-height: 1;
+    letter-spacing: -0.5px;
+}
+
+/* Hover: lift up */
+.pet-action:hover {
+    transform: translateY(-5px) scale(1.06);
+    filter: brightness(1.05);
+
+    box-shadow:
+        0 12px 0 #d96f9f,
+        0 16px 18px rgba(180, 75, 125, 0.25),
+        inset 0 4px 5px rgba(255, 255, 255, 0.95),
+        inset 0 -4px 6px rgba(218, 104, 157, 0.2);
+
+    animation-play-state: paused;
+}
+
+/* Click: squish down like a real button */
+.pet-action:active {
+    transform: translateY(5px) scale(0.94);
+
+    box-shadow:
+        0 2px 0 #d96f9f,
+        inset 0 3px 5px rgba(218, 104, 157, 0.2);
+
+    animation: none;
+}
+
+/* Floating animation */
+@keyframes mochiButtonFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Keyboard accessibility */
+.pet-action:focus-visible {
+    outline: 3px dashed #c94f89;
+    outline-offset: 5px;
+}
+
+/* Mobile sizing */
+@media (max-width: 600px) {
+    .cover-pet-actions {
+        left: 8px;
+        gap: 14px;
+    }
+
+    .pet-action {
+        width: 57px;
+        height: 57px;
+        border-width: 2px;
+
+        box-shadow:
+            0 5px 0 #d96f9f,
+            0 7px 10px rgba(180, 75, 125, 0.2),
+            inset 0 3px 4px rgba(255, 255, 255, 0.95),
+            inset 0 -3px 4px rgba(218, 104, 157, 0.2);
+    }
+
+    .pet-action .action-logo {
+        font-size: 23px;
+    }
+
+    .pet-action span:last-child {
+        font-size: 5px;
+    }
+
+    .cover-card {
+        margin-left: 48px;
+        width: calc(100% - 48px);
+    }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+    .pet-action {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* ===== MOCHI MUSIC ROOM ===== */
+
+.mochi-music-room {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgba(70, 28, 50, 0.68);
+    backdrop-filter: blur(4px);
+}
+
+.mochi-music-room[hidden],
+.mochi-music-room [hidden] {
+    display: none !important;
+}
+
+.mochi-music-room.is-background {
+    inset: auto 16px 16px auto;
+    display: block;
+    width: min(300px, calc(100vw - 32px));
+    overflow: visible;
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+    pointer-events: none;
+}
+
+.mochi-music-card {
+    width: min(100%, 520px);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 24px;
+    color: #99466e;
+    background: #fff5fa;
+    border: 4px solid #ee9ec2;
+    box-shadow: 8px 8px 0 #d875a3;
+}
+
+.music-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.music-eyebrow,
+.music-header p,
+.music-footer {
+    font-size: 8px;
+    line-height: 1.8;
+}
+
+.music-header h2 {
+    margin: 10px 0;
+    color: #e46eaa;
+    font-size: clamp(14px, 4vw, 19px);
+    line-height: 1.6;
+}
+
+.music-header p {
+    margin: 0 0 16px;
+}
+
+.music-close {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border: 2px solid #e98cb6;
+    color: #b65383;
+    background: #fff;
+    font: inherit;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.music-now-playing {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 8px 0 16px;
+    padding: 14px;
+    background: #ffe6f0;
+    border: 2px solid #f4a1c8;
+}
+
+.music-disc {
+    display: grid;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 3px solid #d875a3;
+    border-radius: 50%;
+    background: #fff5fa;
+    font-size: 23px;
+}
+
+.music-track-info {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    font-size: 9px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.music-track-info span {
+    font-size: 8px;
+}
+
+.music-video-wrap {
+    position: relative;
+    display: grid;
+    min-height: 130px;
+    place-items: center;
+    overflow: hidden;
+    background: #f8d4e4;
+    border: 2px solid #ee9ec2;
+}
+
+.music-empty,
+#musicOffline {
+    padding: 20px;
+    text-align: center;
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+.music-empty span,
+#musicOffline span {
+    font-size: 28px;
+}
+
+.music-empty p,
+#musicOffline p {
+    margin: 10px 0 0;
+}
+
+#musicVideo {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+#musicVideo iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.music-fallback {
+    margin: 0;
+    padding: 12px;
+    text-align: center;
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+.music-fallback a {
+    color: #b65383;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.music-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.music-controls button {
+    min-width: 42px;
+    min-height: 38px;
+    border: 2px solid #e98cb6;
+    color: #b65383;
+    background: #fff;
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.music-controls .music-main-control {
+    min-width: 54px;
+    color: white;
+    background: #f28bb8;
+}
+
+.music-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.music-playlist-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed #e98cb6;
+    font-size: 8px;
+}
+
+.music-playlist {
+    display: grid;
+    gap: 8px;
+    max-height: 180px;
+    overflow-y: auto;
+    padding: 10px 2px;
+    font-size: 9px;
+}
+
+.music-song {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #f4a1c8;
+    color: #99466e;
+    background: #fff;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.music-song.active {
+    background: #ffe6f0;
+}
+
+.music-song-number {
+    flex: 0 0 20px;
+    color: #d875a3;
+}
+
+.music-song-text {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.music-song-text small {
+    font-size: 8px;
+}
+
+.music-footer {
+    margin-top: 8px;
+    text-align: center;
+}
+
+.mochi-music-room.is-background .mochi-music-card {
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    pointer-events: none;
+}
+
+.mochi-music-room.is-background .music-header,
+.mochi-music-room.is-background .music-now-playing,
+.mochi-music-room.is-background .music-controls,
+.mochi-music-room.is-background .music-playlist-heading,
+.mochi-music-room.is-background .music-playlist,
+.mochi-music-room.is-background .music-footer {
+    display: none;
+}
+
+.mochi-music-room.is-background .music-video-wrap {
+    display: block;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    background: #271621;
+    box-shadow: 5px 5px 0 #d875a3;
+    pointer-events: auto;
+}
+
+.music-mini-actions {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    display: flex;
+    gap: 8px;
+    pointer-events: auto;
+}
+
+.music-mini-actions[hidden] {
+    display: none !important;
+}
+
+.music-mini-actions button {
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 2px solid #e98cb6;
+    color: #99466e;
+    background: #fff5fa;
+    box-shadow: 3px 3px 0 #d875a3;
+    font: inherit;
+    font-size: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .mochi-music-room {
+        padding: 12px;
+    }
+
+    .mochi-music-card {
+        max-height: calc(100vh - 24px);
+        padding: 18px;
+    }
+
+    .mochi-music-room.is-background {
+        right: 12px;
+        bottom: 12px;
+        width: min(240px, calc(100vw - 24px));
+    }
+}
+
+/* ===== ROUND 3D MOCHI ACTION BUTTONS ===== */
+
+.cover-pet-actions {
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+
+    z-index: 5;
+}
+
+/* Individual round buttons */
+.pet-action {
+    position: relative;
+
+    width: 76px;
+    height: 76px;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    border: 3px solid #ffb6d5;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #fffaff 0%,
+        #ffd9eb 55%,
+        #ffb9d8 100%
+    );
+
+    box-shadow:
+        0 7px 0 #d96f9f,
+        0 10px 14px rgba(180, 75, 125, 0.22),
+        inset 0 4px 5px rgba(255, 255, 255, 0.95),
+        inset 0 -4px 6px rgba(218, 104, 157, 0.2);
+
+    color: #b94f83;
+    font-family: 'Press Start 2P', cursive;
+
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+        transform 0.16s ease,
+        box-shadow 0.16s ease,
+        filter 0.16s ease;
+
+    animation: mochiButtonFloat 2.4s ease-in-out infinite;
+}
+
+/* Different timing makes them feel alive */
+.pet-action:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.pet-action:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.pet-action:nth-child(4) {
+    animation-delay: 0.6s;
+}
+
+/* Logo */
+.pet-action .action-logo {
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 0 rgba(190, 85, 135, 0.18));
+}
+
+/* Text underneath each logo */
+.pet-action span:last-child {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 7px;
+    line-height: 1;
+    letter-spacing: -0.5px;
+}
+
+/* Hover: lift up */
+.pet-action:hover {
+    transform: translateY(-5px) scale(1.06);
+    filter: brightness(1.05);
+
+    box-shadow:
+        0 12px 0 #d96f9f,
+        0 16px 18px rgba(180, 75, 125, 0.25),
+        inset 0 4px 5px rgba(255, 255, 255, 0.95),
+        inset 0 -4px 6px rgba(218, 104, 157, 0.2);
+
+    animation-play-state: paused;
+}
+
+/* Click: squish down like a real button */
+.pet-action:active {
+    transform: translateY(5px) scale(0.94);
+
+    box-shadow:
+        0 2px 0 #d96f9f,
+        inset 0 3px 5px rgba(218, 104, 157, 0.2);
+
+    animation: none;
+}
+
+/* Floating animation */
+@keyframes mochiButtonFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Keyboard accessibility */
+.pet-action:focus-visible {
+    outline: 3px dashed #c94f89;
+    outline-offset: 5px;
+}
+
+/* Mobile sizing */
+@media (max-width: 600px) {
+    .cover-pet-actions {
+        left: 8px;
+        gap: 14px;
+    }
+
+    .pet-action {
+        width: 57px;
+        height: 57px;
+        border-width: 2px;
+
+        box-shadow:
+            0 5px 0 #d96f9f,
+            0 7px 10px rgba(180, 75, 125, 0.2),
+            inset 0 3px 4px rgba(255, 255, 255, 0.95),
+            inset 0 -3px 4px rgba(218, 104, 157, 0.2);
+    }
+
+    .pet-action .action-logo {
+        font-size: 23px;
+    }
+
+    .pet-action span:last-child {
+        font-size: 5px;
+    }
+
+    .cover-card {
+        margin-left: 48px;
+        width: calc(100% - 48px);
+    }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+    .pet-action {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* ===== MOCHI BUTTON ANIMATIONS ===== */
+
+/* FEED: chicken bounces like Mochi is excited for food */
+@keyframes feedBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    25% { transform: translateY(-12px) scale(1.12); }
+    45% { transform: translateY(0) scale(0.9); }
+    65% { transform: translateY(-6px) scale(1.06); }
+}
+
+#feedMochi.clicked .action-logo {
+    animation: feedBounce 0.65s ease;
+}
+
+/* BARK: dog shakes side to side */
+@keyframes barkShake {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    15%, 45%, 75% { transform: rotate(-16deg) scale(1.12); }
+    30%, 60%, 90% { transform: rotate(16deg) scale(1.12); }
+}
+
+#barkMochi.clicked .action-logo {
+    animation: barkShake 0.55s ease;
+}
+
+/* MUSIC: musical note spins */
+@keyframes musicSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.3); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+#musicMochi.clicked .action-logo {
+    animation: musicSpin 0.7s ease;
+}
+
+/* PET: hand gently pats up and down */
+@keyframes petPat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-7px) rotate(-12deg); }
+    50% { transform: translateY(2px) rotate(8deg); }
+    75% { transform: translateY(-5px) rotate(-8deg); }
+}
+
+#petMochi.clicked .action-logo {
+    animation: petPat 0.65s ease;
+}
+
+/* Keep the icons transformable */
+.pet-action .action-logo {
+    display: inline-block;
+    transform-origin: center;
+}
+
+/* Little pink sparkle burst around the clicked button */
+@keyframes buttonSparkle {
+    0% {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.7);
+    }
+}
+
+.pet-action.clicked::after {
+    content: "✦";
+    position: absolute;
+    top: -8px;
+    right: -5px;
+    color: #ff66ad;
+    font-size: 20px;
+    pointer-events: none;
+    animation: buttonSparkle 0.65s ease forwards;
+}
+
+/* KFC: Mochi munches happily */
+@keyframes mochiEat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    15% { transform: translateY(-8px) scale(1.05); }
+    30% { transform: translateY(2px) scale(0.94, 1.04); }
+    45% { transform: translateY(-5px) scale(1.04); }
+    60% { transform: translateY(2px) scale(0.95, 1.03); }
+    75% { transform: translateY(-3px) scale(1.02); }
+}
+
+.fox-widget.mochi-eating .pixel-fox {
+    animation: mochiEat 1.2s ease-in-out 2;
+}
+
+/* BARK: Mochi shakes */
+@keyframes mochiBark {
+    0%, 100% { transform: rotate(0) translateY(0); }
+    20% { transform: rotate(-12deg) translateY(-5px); }
+    40% { transform: rotate(12deg) translateY(0); }
+    60% { transform: rotate(-10deg) translateY(-4px); }
+    80% { transform: rotate(10deg) translateY(0); }
+}
+
+.fox-widget.mochi-barking .pixel-fox {
+    animation: mochiBark 0.65s ease-in-out 2;
+}
+
+/* MUSIC: Mochi dances */
+@keyframes mochiDance {
+    0%, 100% { transform: rotate(0) translateY(0); }
+    25% { transform: rotate(-12deg) translateY(-9px); }
+    50% { transform: rotate(0) translateY(0); }
+    75% { transform: rotate(12deg) translateY(-9px); }
+}
+
+.fox-widget.mochi-dancing .pixel-fox {
+    animation: mochiDance 0.65s ease-in-out 3;
+}
+
+/* PET: Mochi enjoys the pats */
+@keyframes mochiPetted {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    25% { transform: translateY(-7px) rotate(-5deg); }
+    50% { transform: translateY(2px) rotate(4deg); }
+    75% { transform: translateY(-4px) rotate(-3deg); }
+}
+
+.fox-widget.mochi-petted .pixel-fox {
+    animation: mochiPetted 0.65s ease-in-out 2;
+}
+
+/* ===== TEMPORARY REACTION TEXT ===== */
+
+.mochi-action-bubble {
+    animation: mochiBubbleIn 0.25s ease-out;
+    z-index: 50;
+}
+
+@keyframes mochiBubbleIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.mochi-action-bubble.mochi-bubble-out {
+    animation: mochiBubbleOut 0.35s ease-in forwards;
+}
+
+@keyframes mochiBubbleOut {
+    to {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.85);
+    }
+}
+
+/* Keep hidden bubbles hidden */
+.mochi-action-bubble[hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fox-widget .pixel-fox,
+    .mochi-action-bubble {
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* Image sprites for Mochi's actions */
+.mochi-prop {
+    position: absolute;
+    z-index: 60;
+    display: none;
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+
+/* Fried chicken moves toward Mochi's mouth */
+#mochiChicken {
+    right: 140px;
+    bottom: 105px;
+}
+
+.fox-widget.mochi-eating #mochiChicken {
+    display: block;
+    animation: chickenFeed 1.2s ease-in-out 2;
+}
+
+/* Hand appears above Mochi's head */
+#mochiPatHand {
+    right: 78px;
+    bottom: 160px;
+    width: 58px;
+    height: 58px;
+}
+
+.fox-widget.mochi-petted #mochiPatHand {
+    display: block;
+    animation: headPat 0.65s ease-in-out 2;
+}
+
+@media (max-width: 600px) {
+    #mochiChicken {
+        right: 108px;
+        bottom: 80px;
+    }
+
+    #mochiPatHand {
+        right: 58px;
+        bottom: 130px;
+    }
+}
+
+/* Scrapbook navigation additions */
+.tab-navigation {
+    padding: 0 18px;
+}
+
+.nav-photo-frame {
+    position: relative;
+    width: min(100%, 900px);
+    margin: 0 auto;
+    padding: 0 14px 12px;
+    border: 4px solid #e98cb6;
+    background:
+        linear-gradient(90deg, #fff7fb 50%, transparent 50%) top / 12px 4px repeat-x,
+        linear-gradient(90deg, #fff7fb 50%, transparent 50%) bottom / 12px 4px repeat-x,
+        #f9c9de;
+    box-shadow: 5px 5px 0 #d875a3, inset 0 0 0 3px #fff5fa;
+}
+
+.nav-frame-charm {
+    position: absolute;
+    z-index: 4;
+    top: -13px;
+    color: #c95c8e;
+    font: 21px/1 Arial, sans-serif;
+    text-shadow: 1px 1px #fff;
+    animation: charmFloat 2.8s ease-in-out infinite;
+}
+
+.nav-frame-charm-left {
+    left: 20%;
+}
+
+.nav-frame-charm-right {
+    right: 19%;
+    animation-delay: 0.7s;
+}
+
+.tab-lace {
+    height: 19px;
+    margin: 0 12px;
+    border-top: 0;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 10px, #ee9ec2 10px 12px, transparent 12px 20px);
+}
+
+.tab-signboard {
+    position: relative;
+    min-height: 133px;
+    padding: 20px 24px 2px;
+    border: 4px solid #bd718b;
+    border-radius: 8px;
+    background:
+        repeating-linear-gradient(0deg, transparent 0 22px, rgba(169, 78, 117, 0.13) 22px 24px),
+        linear-gradient(105deg, #f5b8c9, #ffdfeb 48%, #f3b0c4);
+    box-shadow: 0 5px 0 #a75774, inset 0 0 0 3px #fff0f5;
+    transform-origin: 50% -18px;
+    animation: signboardSway 5.5s ease-in-out infinite;
+}
+
+.tab-signboard::before,
+.tab-signboard::after {
+    position: absolute;
+    top: -24px;
+    z-index: -1;
+    width: 2px;
+    height: 24px;
+    background: #c986a4;
+    content: "";
+}
+
+.tab-signboard::before {
+    left: 18%;
+    transform: rotate(3deg);
+}
+
+.tab-signboard::after {
+    right: 18%;
+    transform: rotate(-3deg);
+}
+
+@keyframes signboardSway {
+    0%, 100% { transform: rotate(-0.7deg); }
+    50% { transform: rotate(0.7deg); }
+}
+
+.tab-bow {
+    top: 18px;
+}
+
+.tab-bow-start {
+    left: 7px;
+}
+
+.tab-bow-end {
+    right: 7px;
+}
+
+.nav-sky-decor,
+.nav-weather,
+.nav-sticker {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    filter: drop-shadow(1px 2px 0 rgba(182, 83, 131, 0.22));
+}
+
+.nav-sky-decor {
+    top: 8px;
+    left: 15%;
+    font: 20px/1 Arial, sans-serif;
+    animation: charmFloat 3.8s ease-in-out infinite;
+}
+
+.nav-weather {
+    top: 7px;
+    right: 15%;
+    font: 16px/1 Arial, sans-serif;
+    animation: stickerTwinkle 2.4s steps(3) infinite alternate;
+}
+
+.nav-sticker {
+    font: 17px/1 Arial, sans-serif;
+}
+
+.nav-sticker-bow {
+    top: 8px;
+    left: 5%;
+    transform: rotate(-12deg);
+}
+
+.nav-sticker-berry {
+    top: 8px;
+    right: 5%;
+    transform: rotate(9deg);
+}
+
+.nav-sticker-flower {
+    bottom: 24px;
+    left: 8px;
+    transform: rotate(-8deg);
+}
+
+.tab-navigation[data-time-of-day="sunset"] .tab-signboard {
+    background-color: #ffd0b5;
+    box-shadow: 0 5px 0 #a76558, inset 0 0 0 3px #fff0df;
+}
+
+.tab-navigation[data-time-of-day="night"] .tab-signboard {
+    border-color: #9872a7;
+    background:
+        repeating-linear-gradient(0deg, transparent 0 22px, rgba(109, 75, 128, 0.13) 22px 24px),
+        linear-gradient(105deg, #d7c4e8, #f0d9ee 48%, #d5c3e8);
+    box-shadow: 0 5px 0 #80628c, inset 0 0 0 3px #fff5fa;
+}
+
+.tabs {
+    z-index: 2;
+    gap: 14px 12px;
+    padding: 12px 4px 27px;
+}
+
+.tab-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.tab {
+    min-height: 46px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.tab:focus-visible,
+.tab-collectible:focus-visible,
+.nav-mailbox:focus-visible,
+.memory-charm:focus-visible {
+    outline: 3px dashed #a54470;
+    outline-offset: 4px;
+}
+
+.tab-item:nth-child(2) .tab {
+    background-color: #fff0f6;
+}
+
+.tab-item:nth-child(3) .tab {
+    background-color: #fceafa;
+}
+
+.tab-item:nth-child(4) .tab {
+    background-color: #fff1e9;
+}
+
+.tab.active {
+    background-color: #d875a3;
+}
+
+.tab.active::before {
+    display: none;
+}
+
+.tab.active::after {
+    top: -9px;
+    right: -4px;
+}
+
+.tab-heart-indicator {
+    position: absolute;
+    z-index: 4;
+    color: #e34f8e;
+    font: 17px/1 Arial, sans-serif;
+    text-shadow: 1px 1px #fff;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: left 0.32s ease, top 0.32s ease;
+    animation: selectedHeart 0.45s ease-out both;
+}
+
+.tab-ribbon-indicator {
+    position: absolute;
+    z-index: 3;
+    height: 6px;
+    background: #e46eaa;
+    clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+    pointer-events: none;
+    transition: left 0.32s ease, top 0.32s ease, width 0.32s ease;
+}
+
+.tab-collectible {
+    position: absolute;
+    top: -5px;
+    right: -6px;
+    z-index: 5;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 2px solid #fff;
+    color: #d875a3;
+    background: #ffe6f0;
+    box-shadow: 1px 2px 0 #b65383;
+    font: 15px/1 Arial, sans-serif;
+    cursor: pointer;
+    transform: rotate(12deg);
+    transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.tab-collectible:hover {
+    transform: rotate(-10deg) scale(1.2);
+}
+
+.tab-collectible.is-collected {
+    color: #fff;
+    background: #d74683;
+    cursor: default;
+    transform: rotate(0);
+}
+
+.tab-garden {
+    position: absolute;
+    right: 28px;
+    bottom: 4px;
+    left: 28px;
+    display: flex;
+    min-height: 21px;
+    align-items: end;
+    justify-content: center;
+    gap: 7px;
+    border-bottom: 2px dotted #8baa68;
+    pointer-events: none;
+}
+
+.garden-flower {
+    display: inline-block;
+    font: 15px/1 Arial, sans-serif;
+    transform-origin: bottom center;
+    animation: flowerGrow 0.55s steps(4) both;
+}
+
+@keyframes flowerGrow {
+    from { opacity: 0; transform: scale(0.2) translateY(6px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.tab-paw-trail {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.paw-print {
+    position: absolute;
+    bottom: 28px;
+    color: #bf6591;
+    font: 17px/1 Arial, sans-serif;
+    opacity: 0;
+    animation: pawFade 1.25s ease-out both;
+}
+
+.paw-print:nth-child(2) {
+    bottom: 52px;
+    transform: rotate(-18deg);
+}
+
+.paw-print:nth-child(3) {
+    bottom: 30px;
+    transform: rotate(12deg);
+}
+
+@keyframes pawFade {
+    0% { opacity: 0; transform: translateY(12px) scale(0.6) rotate(-12deg); }
+    35% { opacity: 0.9; }
+    100% { opacity: 0; transform: translateY(-15px) scale(1.1) rotate(8deg); }
+}
+
+.nav-extras {
+    display: flex;
+    min-height: 43px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding-top: 9px;
+}
+
+.nav-love-meter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border: 2px solid #e98cb6;
+    background: #fff7fb;
+    box-shadow: 2px 2px 0 #d875a3;
+}
+
+.love-meter-label,
+.love-meter-count,
+.heart-counter,
+.nav-mailbox {
+    color: #a54470;
+    font: 7px/1.5 'Press Start 2P', cursive;
+}
+
+.love-meter-track {
+    width: 56px;
+    height: 9px;
+    overflow: hidden;
+    border: 1px solid #bd6f91;
+    background: #ffe4ef;
+}
+
+.love-meter-track #loveMeterFill {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: repeating-linear-gradient(90deg, #ec75a6 0 6px, #d95e96 6px 9px);
+    transition: width 0.35s steps(4);
+}
+
+.heart-counter {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 7px;
+    border: 2px solid #e98cb6;
+    background: #fff7fb;
+    box-shadow: 2px 2px 0 #d875a3;
+}
+
+.heart-counter > span:first-child {
+    color: #e34f8e;
+    font: 15px/1 Arial, sans-serif;
+}
+
+.nav-mailbox,
+.memory-charm {
+    position: relative;
+    min-height: 32px;
+    padding: 5px 8px;
+    border: 2px solid #e98cb6;
+    background: #fff7fb;
+    box-shadow: 2px 2px 0 #d875a3;
+    cursor: pointer;
+}
+
+.nav-mailbox {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.mailbox-icon {
+    position: relative;
+    font: 19px/1 Arial, sans-serif;
+}
+
+.mailbox-icon span {
+    position: absolute;
+    top: -7px;
+    right: -5px;
+    font-size: 11px;
+    transform: rotate(12deg);
+}
+
+.memory-charm {
+    font: 18px/1 Arial, sans-serif;
+    transform: rotate(4deg);
+}
+
+.memory-charm:hover,
+.nav-mailbox:hover {
+    transform: translateY(-2px) rotate(-2deg);
+}
+
+.nav-secret-message {
+    width: fit-content;
+    max-width: 100%;
+    margin: 9px auto 0;
+    padding: 6px 9px;
+    border: 2px dashed #e98cb6;
+    color: #a54470;
+    background: #fff7fb;
+    box-shadow: 2px 2px 0 #d875a3;
+    font: 7px/1.6 'Press Start 2P', cursive;
+    text-align: center;
+    animation: secretPop 0.3s steps(3);
+}
+
+.mailbox-letters {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% - 5px);
+    right: 17%;
+    width: min(290px, calc(100vw - 42px));
+    padding: 12px;
+    border: 3px solid #e98cb6;
+    background: #fff7fb;
+    box-shadow: 4px 4px 0 #d875a3;
+}
+
+.mailbox-letters[hidden],
+.nav-secret-message[hidden] {
+    display: none !important;
+}
+
+.mailbox-letter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #b65383;
+    font: 8px/1.5 'Press Start 2P', cursive;
+}
+
+.mailbox-letter-header button {
+    width: 25px;
+    height: 25px;
+    border: 2px solid #e98cb6;
+    color: #a54470;
+    background: #ffe6f0;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.mailbox-letters p {
+    margin: 12px 0 8px;
+    color: #99466e;
+    font: 15px/1.6 monospace;
+}
+
+.mailbox-letters > span {
+    color: #c95c8e;
+    font: 10px/1.5 monospace;
+}
+
+.tab-navigation[data-time-of-day="night"] .nav-photo-frame {
+    border-color: #b28bbb;
+    background-color: #ead8ef;
+}
+
+.tab-navigation[data-time-of-day="night"] .nav-extras > *,
+.tab-navigation[data-time-of-day="night"] .nav-secret-message,
+.tab-navigation[data-time-of-day="night"] .mailbox-letters {
+    border-color: #c4a0cc;
+}
+
+@keyframes charmFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes stickerTwinkle {
+    from { opacity: 0.55; transform: rotate(-8deg) scale(0.9); }
+    to { opacity: 1; transform: rotate(8deg) scale(1.12); }
+}
+
+@keyframes secretPop {
+    from { opacity: 0; transform: translateY(5px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 600px) {
+    .tab-navigation {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .nav-photo-frame {
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+    .tab-signboard {
+        padding: 20px 17px 2px;
+    }
+
+    .tabs {
+        gap: 13px 9px;
+        padding: 14px 3px 27px;
+    }
+
+    .tab {
+        gap: 5px;
+        min-height: 40px;
+        padding: 7px 8px;
+        font-size: 7px;
+    }
+
+    .tab-icon {
+        font-size: 13px;
+    }
+
+    .tab-stamp {
+        width: 16px;
+        height: 16px;
+        font-size: 13px;
+    }
+
+    .tab-bow {
+        top: 17px;
+        font-size: 16px;
+    }
+
+    .nav-extras {
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .nav-love-meter {
+        gap: 4px;
+        padding: 4px 5px;
+    }
+
+    .love-meter-label,
+    .love-meter-count,
+    .heart-counter,
+    .nav-mailbox {
+        font-size: 6px;
+    }
+
+    .love-meter-track {
+        width: 42px;
+    }
+
+    .memory-charm {
+        min-height: 29px;
+    }
+
+    .mailbox-letters {
+        right: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tab-signboard,
+    .nav-frame-charm,
+    .nav-sky-decor,
+    .nav-weather,
+    .garden-flower,
+    .paw-print,
+    .nav-secret-message,
+    .tab-heart-indicator {
+        animation: none !important;
+    }
+
+    .tab-heart-indicator,
+    .tab-ribbon-indicator,
+    .love-meter-track #loveMeterFill {
+        transition: none !important;
+    }
+}
